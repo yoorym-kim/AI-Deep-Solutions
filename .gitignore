@@ -2,4 +2,14 @@ __pycache__/
 .ipynb_checkpoints/
 *.pyc
 .env
-.pt
+*.pt
+
+# images
+*.png
+*.PNG
+*.jpg
+*.JPG
+*.jpeg
+
+# yolo label cache
+*.cache
