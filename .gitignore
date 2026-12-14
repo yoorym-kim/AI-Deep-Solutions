@@ -10,6 +10,7 @@ __pycache__/
 *.jpg
 *.JPG
 *.jpeg
+*.mp4
 
 # yolo label cache
 *.cache
