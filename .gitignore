@@ -13,3 +13,6 @@ __pycache__/
 
 # yolo label cache
 *.cache
+
+# yolo 추론 결과 (루트 runs 폴더만)
+/runs/
