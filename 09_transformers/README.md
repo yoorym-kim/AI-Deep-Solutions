@@ -22,6 +22,8 @@ pip install "transformers<5" "sentence-transformers<6" deep-translator
 
 `transformers` 5 버전부터 사용법이 바뀌어 4 버전으로 고정한다.
 
+> ⚠️ 이 버전은 `huggingface_hub`도 1.0 미만으로 낮춘다. [HuggingFace API](../08_huggingface/README.md)를 쓰는 프로젝트와는 **가상환경을 나누는 것**이 안전하다.
+
 ### 🧩 pipeline 한눈에
 
 ```
