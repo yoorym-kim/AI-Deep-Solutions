@@ -1,13 +1,18 @@
+import os
+
+from dotenv import load_dotenv
 from ultralytics import solutions
 import cv2
+
+load_dotenv()  # .env 파일의 값을 불러오기
 
 # 1. 비디오 경로 설정
 cap = cv2.VideoCapture("https://strm1.spatic.go.kr/live/78.stream/playlist.m3u8")
 
 # 2. 이메일 정보 설정
-from_email = "REMOVED_EMAIL"
-password = "REMOVED_PASSWORD"
-to_email = "REMOVED_EMAIL"
+from_email = os.getenv("GMAIL_FROM")
+password = os.getenv("GMAIL_APP_PASSWORD")
+to_email = os.getenv("GMAIL_TO")
 
 # 3. 모델 로드
 google_alarm = solutions.SecurityAlarm(
