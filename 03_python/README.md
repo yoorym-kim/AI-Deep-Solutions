@@ -1,22 +1,31 @@
-# 🐍 Python 문법 로드맵
+# 🐍 Python 
 
 > 변수 · 연산 · 리스트 · 조건문 · 반복문 · 함수 · 클래스 · 람다
 > 출처: [Python — 학습 허브](https://261207-260126-bucheon.vercel.app/python.html)
 
 ## 📑 목차
 
-| STEP | 주제 | STEP | 주제 |
-|:---:|---|:---:|---|
-| 01 | [변수 타입](#01-변수-타입-variable-types) | 11 | [함수 def (pyfiglet)](#11-함수-def--pyfiglet) |
-| 02 | [기초 연산](#02-기초-연산-operations) | 12 | [함수 def (pyfiglet + termcolor)](#12-함수-def--pyfiglet--termcolor) |
-| 03 | [리스트](#03-리스트-list) | 13 | [반환 return](#13-반환-return) |
-| 04 | [f-string](#04-f-string) | 14 | [예외 처리 try / except](#14-예외-처리-try--except) |
-| 05 | [조건문 if](#05-조건문-if--elif--else) | 15 | [반복문 while](#15-반복문-while) |
-| 06 | [반복문 for](#06-반복문-for) | 16 | [파일 입출력 with](#16-파일-입출력-with) |
-| 07 | [zip()](#07-zip--두-리스트를-이어-묶기) | 17 | [클래스 class](#17-클래스-class) |
-| 08 | [pyfiglet](#08-pyfiglet--아스키-아트) | 18 | [람다 함수 lambda](#18-람다-함수-lambda) |
-| 09 | [termcolor](#09-termcolor--컬러-출력) | 19 | [파이썬 전체 점검](#19-파이썬-전체-점검-총-10문제) |
-| 10 | [pyfiglet + termcolor](#10-pyfiglet--termcolor) | | |
+| STEP | 주제 | 핵심 | 코드 |
+|:---:|---|---|---|
+| 01 | [변수 타입](#01-변수-타입-variable-types) | 9가지 기본 타입 · 이름 규칙 | [v03_01](v03_01_var_type.py) |
+| 02 | [기초 연산](#02-기초-연산-operations) | 산술 · 복합 대입 | [v03_02](v03_02_operations.py) |
+| 03 | [리스트](#03-리스트-list) | 인덱싱 · 슬라이싱 · 메서드 | [v03_03](v03_03_list.py) |
+| 04 | [f-string](#04-f-string) | `f"{변수}"` · `:.2f` | [v03_04](v03_04_f_string.py) |
+| 05 | [조건문 if](#05-조건문-if--elif--else) | 처음 맞는 조건 하나만 | [v03_05](v03_05_if.py) |
+| 06 | [반복문 for](#06-반복문-for) | `enumerate` | [v03_06](v03_06_for.py) |
+| 07 | [zip()](#07-zip--두-리스트를-이어-묶기) | 두 리스트를 짝짓기 | [v03_07](v03_07_zip.py) |
+| 08 | [pyfiglet](#08-pyfiglet--아스키-아트) | 아스키 아트 | [v03_08](v03_08_pyfiglet.py) |
+| 09 | [termcolor](#09-termcolor--컬러-출력) | 글자색 · 배경색 | [v03_09](v03_09_termcolor.py) |
+| 10 | [pyfiglet + termcolor](#10-pyfiglet--termcolor) | 두 라이브러리 조합 | [v03_10](v03_10_figlet_termcolor_lab.py) |
+| 11 | [함수 def](#11-함수-def--pyfiglet) | 독스트링 · 타입 힌트 | [v03_11](v03_11_def.py) |
+| 12 | [함수 def 실습](#12-함수-def--pyfiglet--termcolor) | 매개변수 2개 | [v03_12](v03_12_figlet_termcolor_lab.py) |
+| 13 | [반환 return](#13-반환-return) | `print`와 차이 | [v03_13](v03_13_return_lab.py) |
+| 14 | [예외 처리](#14-예외-처리-try--except) | `try` · `except` | [v03_14](v03_14_try_except.py) |
+| 15 | [반복문 while](#15-반복문-while) | `break` | [v03_15](v03_15_while.py) |
+| 16 | [파일 입출력 with](#16-파일-입출력-with) | `"w"` · `"r"` · `"a"` | [v03_16](v03_16_with.py) |
+| 17 | [클래스 class](#17-클래스-class) | 속성 · 메서드 · 객체 | [v03_17](v03_17_class.py) |
+| 18 | [람다 함수](#18-람다-함수-lambda) | 한 줄 함수 | [v03_18](v03_18_lambda.py) |
+| 19 | [파이썬 전체 점검](#19-파이썬-전체-점검-총-10문제) | 10문제 · 정답 | - |
 
 ---
 
@@ -108,8 +117,7 @@ user name = "AI"     # 공백 포함
 if = 10              # 예약어 사용
 ```
 
-🎮 Play — 타입 상자 분류
-
+🎮 [사이트에서 게임으로 복습 — 타입 상자 분류](https://261207-260126-bucheon.vercel.app/python.html)
 ---
 
 ## 02. 기초 연산 (Operations)
@@ -153,8 +161,7 @@ score *= 2     # 14  ( score = score * 2  )
 score /= 2     # 7.0 ( score = score / 2  )
 ```
 
-🎮 Play — 연산 러시
-
+🎮 [사이트에서 게임으로 복습 — 연산 러시](https://261207-260126-bucheon.vercel.app/python.html)
 ---
 
 ## 03. 리스트 (List)
@@ -186,8 +193,7 @@ numbers.reverse()            # 순서 뒤집기
 print(2 in numbers)          # True (포함 여부)
 ```
 
-🎮 Play — 인덱스 사격
-
+🎮 [사이트에서 게임으로 복습 — 인덱스 사격](https://261207-260126-bucheon.vercel.app/python.html)
 ---
 
 ## 04. f-string
@@ -226,8 +232,7 @@ age = 99
 print("저는 {}입니다. 나이는 {}살입니다.".format(name, age))
 ```
 
-🎮 Play — 출력 퀴즈쇼
-
+🎮 [사이트에서 게임으로 복습 — 출력 퀴즈쇼](https://261207-260126-bucheon.vercel.app/python.html)
 ---
 
 ## 05. 조건문 (if / elif / else)
@@ -272,8 +277,7 @@ else:
     print("추워! 두꺼운 코트 입기")
 ```
 
-🎮 Play — 분기 따라가기
-
+🎮 [사이트에서 게임으로 복습 — 분기 따라가기](https://261207-260126-bucheon.vercel.app/python.html)
 ---
 
 ## 06. 반복문 for
@@ -304,8 +308,7 @@ for index, item in enumerate(mixed):
 # index: 3, item: True
 ```
 
-🎮 Play — 출력 순서 쌓기
-
+🎮 [사이트에서 게임으로 복습 — 출력 순서 쌓기](https://261207-260126-bucheon.vercel.app/python.html)
 ---
 
 ## 07. zip() — 두 리스트를 이어 묶기
@@ -410,7 +413,7 @@ print(results)
 - 여러 리스트를 **같은 자리끼리** 묶고 싶을 땐 항상 `zip()`
 - ⚠️ 두 리스트의 **길이가 다르면 짧은 쪽 기준**으로 끝난다. 긴 쪽의 남는 항목은 조용히 버려진다.
 
-🎮 Play — 지퍼 짝 맞추기
+🎮 [사이트에서 게임으로 복습 — 지퍼 짝 맞추기](https://261207-260126-bucheon.vercel.app/python.html)
 🔗 [Ultralytics 예시 코드](https://github.com/ultralytics/ultralytics/blob/v8.4.182/ultralytics/engine/results.py#L856-L866)
 
 ---
@@ -490,7 +493,7 @@ color_text = colored(py_text, "red")
 print(color_text)
 ```
 
-> 🔒 퀴즈: **라이브러리를 불러오는 방법은?** (정답 입력 시 아래 코드 해제)
+> 💡 설치한 라이브러리는 `import`로 불러온다. 설치(`pip install`)와 불러오기(`import`)는 다르다.
 
 ### 배경색 + 스타일까지
 
@@ -532,8 +535,7 @@ def print_figlet(sentence: str) -> None:
 print_figlet("GOOD")
 ```
 
-🎮 Play — 버그 헌터
-
+🎮 [사이트에서 게임으로 복습 — 버그 헌터](https://261207-260126-bucheon.vercel.app/python.html)
 ---
 
 ## 12. 함수 def — pyfiglet + termcolor
@@ -621,8 +623,7 @@ color_figlet("GOOD", "red")  # 문제: 화면에 출력될까?
 print(color_figlet("GOOD", "red"))
 ```
 
-🎮 Play — None 탐지기
-
+🎮 [사이트에서 게임으로 복습 — None 탐지기](https://261207-260126-bucheon.vercel.app/python.html)
 ---
 
 ## 14. 예외 처리 (try / except)
@@ -694,8 +695,7 @@ except TypeError:
 | `finally` | 오류가 있든 없든 **항상** 실행 | 파일 닫기 · 정리 |
 | `raise` | 내가 직접 오류 던지기 | `raise ValueError("나이는 0 이상")` |
 
-🎮 Play — 에러 폭탄 해체
-
+🎮 [사이트에서 게임으로 복습 — 에러 폭탄 해체](https://261207-260126-bucheon.vercel.app/python.html)
 ---
 
 ## 15. 반복문 (while)
@@ -804,8 +804,7 @@ print("끝!")
 # 끝!
 ```
 
-🎮 Play — 회전목마 카운터
-
+🎮 [사이트에서 게임으로 복습 — 회전목마 카운터](https://261207-260126-bucheon.vercel.app/python.html)
 ---
 
 ## 16. 파일 입출력 (with)
@@ -873,8 +872,7 @@ with open("memo.txt", "a", encoding="utf-8") as f:
 숫자 [137, 80, 78, 71, …] → "wb" 로 열기 → f.write() → 같은 이미지 파일
 ```
 
-🎮 Play — memo.txt 시뮬레이터
-
+🎮 [사이트에서 게임으로 복습 — memo.txt 시뮬레이터](https://261207-260126-bucheon.vercel.app/python.html)
 ---
 
 ## 17. 클래스 (class)
@@ -967,8 +965,7 @@ print(cream_price)                          # 1500
 
 > ✅ **클래스**는 이 모든 불편을 한 번에 해결 — 정보(속성)와 행동(**메서드**)을 한 통(**설계도**)에 묶어 두니, 1개든 1000개든 같은 틀로 깔끔하게 관리
 
-🎮 Play — 붕어빵 카드 뒤집기
-
+🎮 [사이트에서 게임으로 복습 — 붕어빵 카드 뒤집기](https://261207-260126-bucheon.vercel.app/python.html)
 ---
 
 ## 18. 람다 함수 (lambda)
@@ -1039,8 +1036,7 @@ print(py_text)
 - 일반 함수는 **긴 편지**, 람다는 **짧은 쪽지**
 - 한두 줄로 끝나는 간단한 일은 람다, 단계가 많은 일은 일반 함수가 어울림
 
-🎮 Play — 람다 조립
-
+🎮 [사이트에서 게임으로 복습 — 람다 조립](https://261207-260126-bucheon.vercel.app/python.html)
 ---
 
 ## 19. 파이썬 전체 점검 (총 10문제)
@@ -1139,3 +1135,21 @@ s = Shop(1500)
 print(sale(s.total(2)))
 ```
 - `3000` / `1000` / `2000` / `2500`
+
+<details>
+<summary>✅ 정답과 풀이 (직접 풀어본 뒤 펼치기)</summary>
+
+| 문제 | 정답 | 풀이 |
+|:---:|---|---|
+| Q1 | `<class 'float'> 7.0` | `float("5")`는 5.0, 실수에 정수를 더하면 실수 |
+| Q2 | `%` | 17을 5로 나눈 나머지 |
+| Q3 | `['b', 'c'] e` | `[1:3]`은 1번과 2번까지, `[-1]`은 추가한 마지막 값 |
+| Q4 | `.2f` | 소수점 아래 2자리 |
+| Q5 | `A → C` | `elif`는 건너뛰지만, 두 번째 `if`는 따로 검사 |
+| Q6 | `+=` | 값을 계속 더해 쌓기 |
+| Q7 | `{'a': 1, 'b': 2}` | `zip`은 짧은 쪽에 맞춰 끝남 |
+| Q8 | `a` | append, 이어 쓰기 |
+| Q9 | `1.0 → V → Z` | `"x"`는 ValueError, `"0"`은 ZeroDivisionError 후 `break` |
+| Q10 | `2500` | 1500 × 2 = 3000, 3000 - 500 = 2500 |
+
+</details>
