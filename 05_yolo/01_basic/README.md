@@ -5,19 +5,19 @@
 
 ## 📑 목차
 
-| STEP | 주제 | 핵심 |
-|:---:|---|---|
-| 01 | [YOLO 창시자 이야기](#01-yolo-창시자-이야기) | 1-stage vs 2-stage · NMS · IoU |
-| 02 | [분류 (Classification)](#02-분류-classification) | `yolo11n-cls.pt` |
-| 03 | [탐지 (Detection)](#03-탐지-detection) | `yolo11n.pt` · 바운딩 박스 |
-| 04 | [자세 감지 (Pose)](#04-자세-감지-pose) | `yolo11n-pose.pt` · 관절 17개 |
-| 05 | [분할 (Segmentation)](#05-분할-segmentation) | `yolo11n-seg.pt` · 마스크 |
-| 06 | [분류 모델 학습](#06-분류-모델-학습) | 전이학습 · 파라미터 · 평가 지표 · 과적합 |
-| 07 | [추론 결과 저장](#07-추론-결과-저장) | `save=True` |
-| 08 | [추론 파라미터 튜닝](#08-추론-파라미터-튜닝) | `conf` · `max_det` · `save_crop` … |
-| 09 | [원하는 객체 탐지](#09-원하는-객체만-탐지) | `classes=[...]` |
-| 10 | [HTTP 스트림 (CCTV)](#10-http-스트림-cctv) | m3u8 · `cv2.waitKey(1) & 0xFF` |
-| 11 | [영상에 글자 표시 (putText)](#11-영상에-글자-표시-puttext) | `cv2.putText` · BGR |
+| STEP | 주제 | 핵심 | 코드 |
+|:---:|---|---|---|
+| 01 | [YOLO 창시자 이야기](#01-yolo-창시자-이야기) | 1-stage vs 2-stage · NMS · IoU | - |
+| 02 | [분류 (Classification)](#02-분류-classification) | `yolo11n-cls.pt` | [v05_02](v05_02_cls.py) |
+| 03 | [탐지 (Detection)](#03-탐지-detection) | `yolo11n.pt` · 바운딩 박스 | [v05b_03](v05b_03_det.py) |
+| 04 | [자세 감지 (Pose)](#04-자세-감지-pose) | `yolo11n-pose.pt` · 관절 17개 | [v05b_04](v05b_04_pose.py) |
+| 05 | [분할 (Segmentation)](#05-분할-segmentation) | `yolo11n-seg.pt` · 마스크 | [v05b_05](v05b_05_seg.py) |
+| 06 | [분류 모델 학습](#06-분류-모델-학습) | 전이학습 · 파라미터 · 평가 지표 · 과적합 | [학습 폴더](make_cls_yolo_model) · [제출](cls_submit/kim_yoorym) |
+| 07 | [추론 결과 저장](#07-추론-결과-저장) | `save=True` | [v05b_07](v05b_07_save.py) |
+| 08 | [추론 파라미터 튜닝](#08-추론-파라미터-튜닝) | `conf` · `iou` · `max_det` · `save_crop` … | [v05b_08](v05b_08_param.py) |
+| 09 | [원하는 객체 탐지](#09-원하는-객체만-탐지) | `classes=[...]` | [v05b_09](v05b_09_class.py) |
+| 10 | [HTTP 스트림 (CCTV)](#10-http-스트림-cctv) | m3u8 · `cv2.waitKey(1) & 0xFF` | [b05b_10](b05b_10_stream.py) · [v05b_11](v05b_11_stream._yolo.py) |
+| 11 | [영상에 글자 표시 (putText)](#11-영상에-글자-표시-puttext) | `cv2.putText` · BGR | [b05b_12](b05b_12_puttext.py) |
 
 ### 📦 설치
 
@@ -404,12 +404,16 @@ model = YOLO("yolo11n-cls.pt")
 model.train(
     data="dataset",   # 데이터셋 경로
     epochs=2,         # 학습 횟수 (전체 데이터를 몇 번 반복할지)
-    batch=1,          # 배치 사이즈 (한 번에 처리할 이미지 수)
+    batch=-1,         # 한 번에 처리할 이미지 수 (-1 = GPU 메모리에 맞춰 자동)
     imgsz=256,        # 이미지 크기 (모든 입력을 256x256으로 리사이즈)
+    patience=100,     # 성능이 안 오르면 기다릴 epoch 수
+    freeze=0,         # 앞쪽 N개 층 고정 (0 = 고정 안 함)
+    device=None,      # 학습 장치 (None = 자동 선택)
+    name="train",     # 결과 폴더 이름
 )
 ```
 
-### 핵심 파라미터 — 주황 3개(`epochs` · `batch` · `imgsz`)부터 익히기
+### 핵심 파라미터 — `epochs` · `batch` · `imgsz` 3개부터 익히기
 
 | 파라미터 | 뜻 | 참고 | 장점 · 단점 |
 |---|---|---|---|
@@ -419,9 +423,31 @@ model.train(
 | `imgsz` | 입력 이미지 한 변 크기 | 256/640 자주 사용, 클수록 정확↑ 속도↓ | 장: 작은 물체도 잘 봄 / 단: 느려지고 메모리↑ |
 | `patience` | 검증 성능이 안 오르면 기다릴 epoch 수 | 기본 100 — 그 안에 안 좋아지면 조기 종료 | 장: 과적합 방지·시간 절약 / 단: 너무 작으면 덜 배운 채 멈춤 |
 | `freeze` | 앞쪽 N개 층을 고정(학습 안 함) | `freeze=10` — 사전학습 특징 유지 · 아래 freeze 참고 | 장: 빠르고 적은 데이터로도 안정 / 단: 새 데이터에 덜 맞춰짐 |
+| `device` | 학습에 쓸 장치 | 비우면 자동 선택 · `0` NVIDIA GPU · `"mps"` Mac · `"cpu"` | 장: GPU 면 빠름 / 단: 없는 장치를 적으면 오류 |
+| `name` | 결과 폴더 이름 | 이미 있으면 `train2` · `train3` 으로 자동 증가 | 장: 실험마다 구분 / 단: `best.pt` 경로도 함께 바뀜 |
 | `resume` | 끊긴 학습 이어서 하기 | `YOLO("runs/.../weights/last.pt").train(resume=True)` | 장: 처음부터 다시 안 함 / 단: last.pt 가 있어야 함 |
 
 📚 출처: [Ultralytics 공식 문서 — 학습 파라미터 전체](https://docs.ultralytics.com/ko/modes/train/#train-settings)
+
+#### 헷갈리기 쉬운 점
+
+| 파라미터 | 기억할 것 |
+|---|---|
+| `epochs` | train 사진 전체를 한 바퀴 보는 것이 1 epoch · 사진 100장, batch 12 → 1 epoch 에 가중치를 9번 수정 (100 ÷ 12 올림) |
+| `batch` | 정확도가 아니라 **메모리와 속도**를 맞추는 값 |
+| `imgsz` | 적지 않으면 분류 모델은 224, 탐지 모델은 640 |
+| `patience` | `epochs` 보다 크면 조기 종료가 일어나지 않음 |
+| `resume` | 처음 설정 그대로 이어가므로, 파라미터를 고쳐도 반영되지 않음 |
+
+**`batch` 에 넣는 값**
+
+| 값 | 뜻 |
+|---|---|
+| `16` | 16장씩 고정 (기본값) |
+| `-1` | GPU 메모리의 약 60% 에 맞춰 자동 계산 |
+| `0.7` | GPU 메모리의 70% 에 맞춰 자동 계산 (0~1 비율) |
+
+> CPU 와 Mac 은 자동 계산을 하지 않고 16 으로 학습한다.
 
 #### epochs · 클래스당 이미지 수 — 공식 권장값
 
@@ -513,6 +539,15 @@ for i, layer in enumerate(model.model.model):   # 층 번호 · 층 이름 출�
 | 재현율 (Recall) | TP ÷ (TP + FN) | 진짜 Happy 중 찾아낸 비율 — 놓친 게 적을수록 ↑ |
 | F1 | 2 × P × R ÷ (P + R) | 정밀도·재현율의 조화평균 — 둘 중 낮은 쪽에 끌려감 |
 
+**어떤 지표를 볼까** — 어떤 실수가 더 큰 문제인지로 고른다
+
+| 지표 | 이럴 때 본다 | 예 |
+|---|---|---|
+| 정확도 | 클래스별 장수가 비슷하고, 어떤 실수든 비슷하게 나쁠 때 | 표정 분류 **← 이번 실습** |
+| 정밀도 | 아닌데 맞다고 하면(오탐) 큰일일 때 | 스팸 필터 — 중요한 메일을 스팸으로 처리 |
+| 재현율 | 맞는데 놓치면(미탐) 큰일일 때 | 암 진단 · 불량품 검사 |
+| F1 | 둘 다 중요하거나 클래스 장수가 불균형할 때 | 고양이 900장 · 개 100장 |
+
 > 🎯 과녁 비유 — 정확도 = 중심에 얼마나 가까운가 · 정밀도 = 얼마나 한 곳에 모이는가 (둘은 다른 개념)
 > 정밀도 0.8 · 재현율 0.2 → 평균은 0.5 지만 **F1 = 0.32** — 한쪽이 낮으면 F1 도 낮다
 
@@ -526,10 +561,11 @@ for i, layer in enumerate(model.model.model):   # 층 번호 · 층 이름 출�
 
 > **과적합** — 모델이 train 이미지를 외워버린 상태. 문제집을 통째로 암기해 같은 문제는 다 맞고, 살짝 바뀐 문제는 못 푸는 학생
 
-| 구분 | train accuracy | val accuracy | 조치 |
+| 구분 | Loss 그래프 | 정확도 | 조치 |
 |---|---|---|---|
-| 과적합 | ↑↑ | ↓ (격차가 점점 벌어짐) | 아래 대응책 |
-| 과소적합 (Underfitting) | 낮음 | 낮음 | epochs 늘리기 · 더 큰 모델 |
+| 정상 | train · val 이 함께 내려가 나란히 수렴 | 둘 다 높음 | 그대로 `best.pt` 사용 |
+| 과적합 | train 은 계속 ↓ · val 은 내려가다 다시 ↑ | train 만 높고 격차가 벌어짐 | 아래 대응책 |
+| 과소적합 (Underfitting) | 둘 다 높은 채로 안 내려감 | 둘 다 낮음 | epochs 늘리기 · 더 큰 모델 |
 
 | 원인 | 왜 생기나 |
 |---|---|
@@ -562,10 +598,10 @@ Loss
 
 | 그래프 요소 | 의미 |
 |---|---|
-| 파란선 (train loss) | 계속 떨어짐 — train 데이터를 점점 더 잘 외움 |
-| 분홍선 (val loss) | 같이 떨어지다가 epoch 15 부근에서 반등 |
-| 노란 점 | val loss 최저점 — 과적합이 시작되기 직전 |
-| 그 이후 (분홍 영역) | train 은 더 좋아지지만 새 이미지 성능은 나빠지는 과적합 구간 |
+| Train Loss | 계속 떨어짐 — train 데이터를 점점 더 잘 외움 |
+| Val Loss | 같이 떨어지다가 epoch 15 부근에서 반등 |
+| ● 지점 | val loss 최저점 — 과적합이 시작되기 직전 |
+| 그 이후 (Overfitting Zone) | train 은 더 좋아지지만 새 이미지 성능은 나빠지는 과적합 구간 |
 
 #### 트레이드오프 (Trade-off)
 
@@ -577,6 +613,18 @@ Loss
 | 모델 복잡도 ↑ | train 정답률 | 새 데이터 성능 |
 
 > "가장 좋은 설정"은 없음 — 하드웨어·시간·목표 정확도에 맞춰 **균형점**을 실험으로 찾는다
+
+#### test 로 최종 확인
+
+학습이 모두 끝난 뒤, 한 번도 쓰지 않은 `test/` 사진으로 **한 번만** 채점한다.
+
+```python
+from ultralytics import YOLO
+
+model = YOLO("runs/classify/train/weights/best.pt")
+metrics = model.val(data="dataset", split="test")   # test 폴더로 채점
+print(metrics.top1)                                 # test 정확도
+```
 
 ### ④ 표정 분류 챌린지
 
@@ -590,13 +638,34 @@ Happy · Sad · Normal 3가지 표정을 분류하는 나만의 모델 학습
 
 > 🏆 **분류 모델 순위 도전** — 강의실 서버(강사 PC)가 켜져 있을 때 열립니다. `best.pt` 를 올리면 자동 채점
 
+#### 제출 — 분류 모델 2종류
+
+```text
+cls_submit/
+└─ 영문이름/
+    ├─ A_custom_model/        # 내가 정한 클래스 분류
+    └─ B_expression_model/    # 표정 분류 (happy · sad · normal)
+```
+
+| 항목 | 내용 |
+|---|---|
+| 폴더마다 5개 파일 | `best.pt` · `results.png` · `confusion_matrix.png` · `train.py` · `README.md` (가장 좋은 실험 기준) |
+| `README.md` | 데이터셋 · 실험 비교(2개 이상) · 결과 해석 |
+| 올리지 않는 것 | `dataset/` 사진 · `last.pt` · `runs/` 전체 |
+
+내 제출물: [A 커스텀 분류](cls_submit/kim_yoorym/A_custom_model/README.md) · [B 표정 분류](cls_submit/kim_yoorym/B_expression_model/README.md)
+
 📚 출처: [Google ML Crash Course — Overfitting](https://developers.google.com/machine-learning/crash-course/overfitting/overfitting) · [Google ML Glossary — Overfitting](https://developers.google.com/machine-learning/glossary#overfitting) · [Google ML Crash Course — Generalization](https://developers.google.com/machine-learning/crash-course/overfitting/generalization)
 
 ### 용어
 
+- **사전학습 (Pre-training)** — 큰 데이터(ImageNet 약 128만 장)로 미리 학습해 둔 것. `yolo11n-cls.pt` 가 그 결과
 - **전이학습 (Transfer Learning)** — 이미 학습된 모델의 지식을 새 문제에 이어 쓰는 학습 방식
 - **Fine-tuning** — pretrained 가중치를 출발점 삼아 새 데이터에 맞춰 전체 가중치를 미세 조정하는 방식
+- **가중치 (Weight)** — 어떤 특징을 얼마나 중요하게 볼지 정하는 모델 안의 숫자들. 학습 = 이 숫자를 고치는 과정
 - **분류 헤드 (head)** — 모델의 맨 마지막 층. 앞에서 뽑은 특징을 받아 클래스별 점수를 내며, 출력 칸 수 = 클래스 수
+- **top1 정확도** — 1등 예측이 정답인 비율. 클래스가 5개 이하면 top5 는 항상 1 이라 top1 을 본다
+- **혼동행렬 (Confusion Matrix)** — 정답과 예측을 세어 만든 표. 대각선이 맞힌 개수
 
 ---
 
@@ -640,8 +709,9 @@ model("파일(이미지, 동영상, HTTP등) 경로 입력", save=True)  # 결�
 |---|---|---|
 | `save=True` | 결과 자동 저장 | — |
 | `conf` | 신뢰도 임계값 | 기본 0.25 · 코드 0.5 |
+| `iou` | 겹침이 이 값보다 크면 점수 낮은 박스 삭제 | 기본 0.5 |
 | `imgsz` | 추론 이미지 크기 | 기본 640 |
-| `max_det` | 최대 탐지 수 | 코드 1 |
+| `max_det` | 최대 탐지 수 | 기본 1000 · 코드 1 |
 | `save_crop` | 탐지 영역 저장 | — |
 | `save_txt` | 좌표 텍스트 저장 | — |
 | `save_conf` | 신뢰도 저장 | — |
@@ -661,6 +731,7 @@ model(
     "파일(이미지, 동영상, HTTP등) 경로 입력",
     save=True,
     conf=0.5,            # 신뢰도 50% 이상만 탐지
+    iou=0.5,             # 50% 넘게 겹친 박스는 하나만 남김
     imgsz=640,           # 추론 이미지 크기
     max_det=1,            # 최대 1개만 탐지
     save_crop=True,       # 탐지 영역 이미지 저장
@@ -669,6 +740,15 @@ model(
     visualize=True        # 판단 근거 히트맵 저장
 )
 ```
+
+### 겹침이 같아도 `iou` 값에 따라 결과가 다르다
+
+붙어 있는 두 사람의 박스가 **0.6만큼 겹칠 때**
+
+| 설정 | 비교 | 결과 |
+|---|---|---|
+| `iou=0.5` | 0.6 > 0.5 | 점수 낮은 박스 삭제 → **1명** |
+| `iou=0.7` | 0.6 < 0.7 | 둘 다 남김 → **2명** |
 
 📚 출처: [Ultralytics 공식 문서 — 추론 인자](https://docs.ultralytics.com/modes/predict/#inference-arguments)
 
@@ -726,15 +806,42 @@ model(
 ### 스트림 URL 얻는 방법
 
 1. [utic.go.kr/map/map.do?menu=cctv](https://www.utic.go.kr/map/map.do?menu=cctv) 접속
-2. 지도에서 원하는 CCTV 클릭
-3. 영상 위 우클릭 → **Copy Video Address**
-4. 복사된 `.m3u8` 주소를 코드에 붙여넣기
+2. 지도에서 원하는 CCTV 클릭 → 영상 팝업
+3. 팝업에서 `F12` → **Network** 탭 → 필터에 `m3u8` 입력 (안 보이면 `F5`)
+4. `playlist.m3u8` 클릭 → Headers 의 **Request URL** 복사
+5. 복사한 주소를 코드의 `stream_url` 에 붙여넣기
+
+> ⚠️ 영상을 우클릭해 복사한 주소는 `blob:` 으로 시작해 쓸 수 없다. `chunklist_…` 가 아니라 **`playlist.m3u8`** 을 고른다.
 
 | 코드 | 역할 |
 |---|---|
 | `stream_url` | CCTV의 m3u8 주소 — UTIC에서 발급된 실시간 영상 경로 |
 | `cv2.VideoCapture(stream_url)` | 웹캠 번호 대신 URL을 넣어 네트워크 영상 열기 |
 | 나머지 | 웹캠 코드와 동일 — `q` 키로 종료 |
+
+### CCTV 영상만 띄우기
+
+YOLO 없이 영상이 잘 나오는지 먼저 확인한다.
+
+```python
+import cv2
+
+stream_url = "복사한 playlist.m3u8 주소"
+cap = cv2.VideoCapture(stream_url)
+
+while cap.isOpened():
+    success, frame = cap.read()          # 프레임 한 장 읽기
+    if not success:
+        print("CCTV URL 확인해주세요.")
+        break
+
+    cv2.imshow("CCTV", frame)            # 받은 프레임 그대로 띄우기
+    if cv2.waitKey(1) & 0xFF == ord('q'):
+        break
+
+cap.release()
+cv2.destroyAllWindows()
+```
 
 ### CCTV 스트림 + YOLO 추론
 
@@ -848,7 +955,7 @@ cv2.waitKey(1) 키 확인 → & 0xFF 뒤 8비트만 → ord('q') 와 비교 → 
 |---|---|
 | 5 | `101` |
 | 113 | `0111 0001` |
-| 1114225 | `0001 0001 0000 0000 0000 0000 0111 0001` |
+| 1114225 | `0001 0001 0000 0000 0111 0001` |
 
 > `& 0xFF` = "마지막 8자리만 가져와" — 진짜 키 번호는 마지막 8자리에만 있고 앞쪽은 버리는 부분
 
