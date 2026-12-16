@@ -23,7 +23,7 @@ while cap.isOpened():
     re_frame = cv2.resize(frame, (640, 480))
     
     # 4-2. 모델 추론
-    results = counter(frame)
+    results = counter(re_frame)
     
     # 4-3. 윈도우 창 생성
     cv2.imshow("INOUT", results.plot_im)

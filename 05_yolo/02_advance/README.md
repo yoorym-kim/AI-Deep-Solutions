@@ -272,7 +272,7 @@ counter = solutions.ObjectCounter(model="yolo11n.pt", region=count_points)
 | 중복되는 경우 | 가려졌다가 새 ID를 받으면 또 센다 |
 | IN/OUT 반대 | 점 순서를 바꿔도 그대로 · 숫자를 바꿔 읽는다 |
 
-> ⚠️ 선 좌표를 640×480 화면에서 쟀다면, 세는 함수에도 크기를 맞춘 `re_frame`을 넣어야 선 위치가 맞는다.
+> ⚠️ 선 좌표를 640×480 화면에서 쟀으므로, `counter(frame)`이 아니라 크기를 맞춘 **`counter(re_frame)`** 을 써야 선 위치가 맞는다.
 
 ---
 
