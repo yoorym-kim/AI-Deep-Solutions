@@ -20,6 +20,7 @@ __pycache__/
 
 # 별도 git 레포로 관리하는 프로젝트
 /261215_bucheon_chatbot_kyr/
+/261216_bucheon_huggingface_kyr/
 
 # 용량이 큰 모델·예제 사진 (필요할 때 다시 내려받기)
 /clip_b32_datacomp.ts
