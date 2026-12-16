@@ -1,5 +1,8 @@
 import os
+from dotenv import load_dotenv
 from huggingface_hub import InferenceClient
+
+load_dotenv()  # .env 파일의 HF_TOKEN을 불러오기
 
 client = InferenceClient(
     provider="fal-ai",

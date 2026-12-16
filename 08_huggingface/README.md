@@ -39,12 +39,7 @@ HuggingFace는 AI 모델과 데이터를 공유하는 플랫폼이다.
 HF_TOKEN=발급받은 토큰
 ```
 
-> ⚠️ `os.environ["HF_TOKEN"]`은 **환경변수만** 읽는다. `KeyError: 'HF_TOKEN'`이 나오면 코드 맨 위에 아래 두 줄을 추가해 `.env`를 먼저 읽는다.
->
-> ```python
-> from dotenv import load_dotenv
-> load_dotenv()
-> ```
+> 💡 `load_dotenv()`가 `.env`를 읽어 환경변수로 올려준다. 빠뜨리면 `KeyError: 'HF_TOKEN'`이 난다.
 
 ### 서버(provider) 고르기
 
@@ -52,9 +47,11 @@ HF_TOKEN=발급받은 토큰
 
 | 방법 | 예 |
 |---|---|
-| 자동 | `InferenceClient(provider="auto", ...)` · 생략해도 같음 |
+| 라이브러리가 자동 선택 | `InferenceClient(provider="auto", ...)` · 생략해도 같음 |
 | 직접 지정 | `InferenceClient(provider="fal-ai", ...)` |
-| 모델 이름에 붙이기 | `"deepseek-ai/DeepSeek-V3.2:novita"` |
+| HuggingFace 서버가 자동 선택 | `InferenceClient(base_url="https://router.huggingface.co/v1", ...)` · 채팅 모델용 |
+
+> ⚠️ `Provider '...' not supported` 오류는 설치된 `huggingface_hub`가 오래되어 새 서버를 모를 때 난다. 라이브러리를 올리거나 위 표의 `base_url` 방식을 쓴다.
 
 무료로 쓸 수 있는 양에는 한도가 있다.
 
@@ -65,7 +62,10 @@ HF_TOKEN=발급받은 토큰
 [Groq](../07_groq/README.md)와 사용법이 거의 같다. 클라이언트와 모델 이름만 다르다.
 
 ```python
-client = InferenceClient(api_key=os.environ["HF_TOKEN"])
+client = InferenceClient(
+    base_url="https://router.huggingface.co/v1",   # 실행할 서버를 자동으로 골라주는 주소
+    api_key=os.environ["HF_TOKEN"],
+)
 
 completion = client.chat.completions.create(
     model="deepseek-ai/DeepSeek-V3.2",
