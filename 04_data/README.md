@@ -1,20 +1,19 @@
-# 📊 Data 로드맵
+# 📊 Data
 
-> AI 학습을 위한 데이터 수집 · 증강 · 라벨링
-> 수집 · 로컬 촬영 · 자동 수집 · 증강 · 라벨링
+> AI 학습용 데이터 만들기 — 수집 · 촬영 · 자동 수집 · 증강 · 라벨링
 > 출처: [Data — 학습 허브](https://261207-260126-bucheon.vercel.app/data.html)
 
 ## 📑 목차
 
-| STEP | 주제 | 핵심 도구 |
-|:---:|---|---|
-| 01 | [데이터 수집 (공개 데이터)](#01-데이터-수집-공개-데이터) | 공개 데이터 사이트 |
-| 02 | [데이터 수집 탐구 (과제)](#02-데이터-수집-탐구-과제) | `data_이름.md` 제출 |
-| 03 | [로컬 데이터 수집 (카메라 촬영)](#03-로컬-데이터-수집-카메라-촬영) | `opencv-python` (cv2) |
-| 04 | [함수로 만들기 (def)](#04-함수로-만들기-def) | `def capture_images()` |
-| 05 | [스케줄 자동 수집 (schedule)](#05-스케줄-자동-수집-schedule) | `schedule` |
-| 06 | [데이터 증강 (이미지 변환)](#06-데이터-증강-이미지-변환) | `pillow`, `matplotlib` |
-| 07 | [데이터 라벨링 (위치 기록)](#07-데이터-라벨링-위치-기록) | `ultralytics`, Label Studio, Roboflow |
+| STEP | 주제 | 핵심 도구 | 코드 |
+|:---:|---|---|---|
+| 01 | [데이터 수집 (공개 데이터)](#01-데이터-수집-공개-데이터) | 공개 데이터 사이트 | - |
+| 02 | [데이터 수집 탐구 (과제)](#02-데이터-수집-탐구-과제) | `data_이름.md` 제출 | - |
+| 03 | [로컬 데이터 수집 (카메라 촬영)](#03-로컬-데이터-수집-카메라-촬영) | `opencv-python` (cv2) | [v04_03](v04_03_cv2_capture.py) |
+| 04 | [함수로 만들기 (def)](#04-함수로-만들기-def) | `def capture_images()` | [v04_04](v04_04_cv2_capture_def.py) |
+| 05 | [스케줄 자동 수집 (schedule)](#05-스케줄-자동-수집-schedule) | `schedule` | [v04_05](v04_05_schedule.py) |
+| 06 | [데이터 증강 (이미지 변환)](#06-데이터-증강-이미지-변환) | `pillow`, `matplotlib` | [v04_06](v04_06_augmentation.py) |
+| 07 | [데이터 라벨링 (위치 기록)](#07-데이터-라벨링-위치-기록) | `ultralytics`, Label Studio, Roboflow | - |
 
 ### 📦 설치 명령 모음
 
@@ -481,6 +480,13 @@ classes.txt — 0번 줄 = person
 | 🖥️ | [LabelImg — 로컬 설치형](https://github.com/HumanSignal/labelImg/tree/master) | PC에 설치해 사용하는 무료 오픈소스 라벨링 도구 — **2024년 보관(개발 종료), Label Studio 로 이전** |
 | ☁️ | [Roboflow — 웹 기반](https://roboflow.com/) | 브라우저에서 라벨링 · 팀 협업 · 자동 데이터 증강 지원 |
 | 🏷️ | [Label Studio — 로컬·웹 겸용](https://labelstud.io/) | 무료 오픈소스 · 데이터 외부 유출 없음 · 팀 협업 · 박스·폴리곤 · YOLO 형식 내보내기 · AI 초안 연동 |
+
+> 💡 라벨링 도구는 필요한 라이브러리 버전이 달라 **가상환경을 따로** 만든다. (수업은 Python 3.9 사용)
+>
+> ```bash
+> conda create -n label python=3.9
+> conda activate label
+> ```
 
 ### AI 초안 라벨링 — 이전 vs 지금
 
