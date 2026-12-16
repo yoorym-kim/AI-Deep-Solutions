@@ -7,9 +7,9 @@
 
 | STEP | 주제 | 영어 모델 | 코드 |
 |:---:|---|---|---|
-| 01 | [문장 유사도](#01-문장-유사도) | `all-MiniLM-L6-v2` | [eng](eng/v09_01_sen_en_similar.py) |
-| 02 | [감정 분석](#02-감정-분석) | 기본 모델 (DistilBERT SST-2) | [eng](eng/v09_02_sen_en_senti.py) |
-| 03 | [텍스트 생성](#03-텍스트-생성) | `gpt2` | [eng](eng/v09_03_sen_en_generation.py) |
+| 01 | [문장 유사도](#01-문장-유사도) | `all-MiniLM-L6-v2` | [eng](eng/v09_01_sen_en_similar.py) · [kor](kor/v09_01_sen_kor_similar.py) |
+| 02 | [감정 분석](#02-감정-분석) | 기본 모델 (DistilBERT SST-2) | [eng](eng/v09_02_sen_en_senti.py) · [kor](kor/v09_02_sen_kor_senti.py) |
+| 03 | [텍스트 생성](#03-텍스트-생성) | `gpt2` | [eng](eng/v09_03_sen_en_generation.py) · [kor](kor/v09_03_sen_kor_generation.py) |
 | 04 | [요약](#04-요약) | `t5-small` | [eng](eng/v09_04_sen_en_summary.py) · [kor](kor/v09_04_sen_kor_summary.py) |
 | 05 | [요약 + 번역](#05-요약--번역) | `t5-small` + MyMemory | [eng](eng/v09_05_sen_en_summary_trans.py) · [kor](kor/v09_05_sen_kor_summary_trans.py) |
 | 06 | [한국어 실습](#06-한국어-실습) | 한국어 모델로 교체 | `kor/` |
@@ -148,15 +148,33 @@ def trans_en_to_ko(sentence):
 
 영어 모델은 한국어를 잘 다루지 못하므로 **모델과 원문을 함께** 바꾼다.
 
-| STEP | 한국어 모델 | 상태 |
-|:---:|---|:---:|
-| 01 유사도 | `jhgan/ko-sroberta-multitask` (예시) | 🔜 |
-| 02 감정 | `tabularisai/multilingual-sentiment-analysis` (예시) · 5단계 | 🔜 |
-| 03 생성 | `skt/kogpt2-base-v2` (예시) · `repetition_penalty`로 반복 줄이기 | 🔜 |
-| 04 요약 | `gogamza/kobart-summarization` | ✅ |
-| 05 요약 + 번역 | `gogamza/kobart-summarization` + MyMemory (한국어 → 영어) | ✅ |
+| STEP | 한국어 모델 | 함께 바꾼 점 |
+|:---:|---|---|
+| 01 유사도 | `jhgan/ko-sroberta-multitask` | 문장만 한국어로 |
+| 02 감정 | `tabularisai/multilingual-sentiment-analysis` | 라벨이 2개 → **5단계** |
+| 03 생성 | `skt/kogpt2-base-v2` | `repetition_penalty=1.5` 로 반복 줄이기 |
+| 04 요약 | `gogamza/kobart-summarization` | `no_repeat_ngram_size=2` 로 반복 줄이기 |
+| 05 요약 + 번역 | `gogamza/kobart-summarization` + MyMemory | 번역 방향을 한국어 → 영어로 |
 
-`kor/`의 01~03번은 아직 영어 코드와 같다.
+### 직접 실행한 결과
+
+**01 유사도**
+
+| 비교한 문장 | 유사도 |
+|---|:---:|
+| 그는 도서관에서 책을 읽고 있다 ↔ 그는 책을 읽으며 도서관에 있다 | **0.9562** |
+| 고양이가 소파에서 자고 있다 ↔ 내일 나는 바다에 갈 것이다 | **-0.0445** |
+
+**02 감정**
+
+| 문장 | `label` | `score` |
+|---|---|:---:|
+| 오늘 기분이 정말 최고야 | Very Positive | 0.7309 |
+| 오늘은 너무 슬프고 우울해 | Very Negative | 0.3571 |
+
+> 라벨은 `Very Negative` · `Negative` · `Neutral` · `Positive` · `Very Positive` 5개다. 확률을 5개로 나눠 갖기 때문에 영어 모델(2개)보다 점수가 낮게 나올 수 있다.
+
+**03 생성** — 실행할 때마다 결과가 달라진다. 문장은 자연스러워도 앞뒤 내용이 맞지 않을 수 있다.
 
 **04번을 바꾸며 알게 된 점:** 처음에는 요약에 "이를 이를 본"처럼 말이 겹쳤는데, `no_repeat_ngram_size=2`를 넣자 사라졌다.
 
