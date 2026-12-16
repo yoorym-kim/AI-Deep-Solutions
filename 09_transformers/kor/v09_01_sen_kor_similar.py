@@ -1,16 +1,16 @@
 # 1. 라이브러리 불러오기
 from sentence_transformers import SentenceTransformer, util
 
-# 2. 사전 학습 모델 로드
-model = SentenceTransformer("all-MiniLM-L6-v2")
+# 2. 사전 학습 모델 로드 (한국어 문장 유사도 모델)
+model = SentenceTransformer("jhgan/ko-sroberta-multitask")
 
 # # 3. 비교할 두 문장 정의
-# sen1 = "The cat is sleeping on the sofa"
-# sen2 = "Tomorrow, I am going to the beach"
+# sen1 = "고양이가 소파에서 자고 있다"
+# sen2 = "내일 나는 바다에 갈 것이다"
 
 # 3-1. 비교할 두 문장 정의 (의미가 유사한 문장 예시)
-sen1 = "He is reading a book in the library"
-sen2 = "He is at the library reading a book"
+sen1 = "그는 도서관에서 책을 읽고 있다"
+sen2 = "그는 책을 읽으며 도서관에 있다"
 
 # 4. 문장 -> 숫자 형태로 변경 (인코딩)
 emb1 = model.encode(sen1, convert_to_tensor=True)
@@ -24,5 +24,5 @@ cos_sim = util.pytorch_cos_sim(emb1, emb2)
 
 # 6. 결과 출력
 print(f"두 문장의 유사도 : {cos_sim.item():.4f}")
-# 두 문장의 유사도 : 0.0181
-# 두 문장의 유사도 : 0.9723
+# 두 문장의 유사도 : -0.0445
+# 두 문장의 유사도 : 0.9562
