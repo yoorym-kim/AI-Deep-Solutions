@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>계산기 테스트</title>
+</head>
+<body>
+  <h1 id="summary">실행 중</h1>
+  <ul id="failures"></ul>
+  <script src="calculator.js"></script>
+  <script>
+    let total = 0;
+    const failures = [];
+
+    function equal(name, actual, expected) {
+      total++;
+      if (actual !== expected) failures.push(`${name}: 기대 ${expected}, 실제 ${actual}`);
+    }
+
+    // 키를 차례로 누른 뒤의 상태
+    const run = (keys, angle) => keys.split(' ').reduce((state, key) => press(state, key, angle), createState());
+
+    const cases = [
+      ['2 + 3 × 4 =', '14'],
+      ['( 2 + 3 ) × 4 =', '20'],
+      ['− 2 ^ 2 =', '-4'],
+      ['2 ^ 3 ^ 2 =', '512'],
+      ['2 ^ − 1 =', '0.5'],
+      ['2 × − 3 =', '-6'],
+      ['. 1 + . 2 =', '0.3'],
+      ['. 1 + . 2 − . 3 =', '0'],
+      ['5 0 % =', '0.5'],
+      ['5 ! =', '120'],
+      ['2 π =', '6.28318530718'],
+      ['2 ( 3 ) =', '6'],
+      ['√( 1 6 =', '4'],
+      ['log( 1 0 0 0 ) =', '3'],
+      ['ln( e ) =', '1'],
+      ['sin( 3 0 ) =', '0.5'],
+      ['sin( 1 8 0 ) =', '0'],
+      ['cos( 9 0 ) =', '0'],
+      ['asin( . 5 ) =', '30'],
+      ['1 ÷ 0 =', ERROR],
+      ['tan( 9 0 ) =', ERROR],
+      ['√( − 1 ) =', ERROR],
+      ['3 . 5 ! =', ERROR],
+      ['1 7 1 ! =', ERROR],
+      ['( √( − 1 ) ) ^ 0 =', ERROR],
+      ['2 ) =', ERROR],
+      ['2 + =', ERROR],
+      ['2 + 3 = × 4 =', '20'],
+      ['2 − 6 = ^ 2 =', '16'],
+      ['2 + 3 = 7 =', '7'],
+      ['1 ÷ 0 = + 2 =', '2'],
+    ];
+    for (const [keys, expected] of cases) equal(keys, run(keys).result, expected);
+
+    equal('RAD sin(π÷2)', run('sin( π ÷ 2 ) =', 'RAD').result, '1');
+    equal('연산자 교체', run('2 + × 3').expression, '2×3');
+    equal('앞자리 0', run('0 0 7').expression, '7');
+    equal('소수점 중복', run('1 . 2 . 3').expression, '1.23');
+    equal('함수 한 번에 지우기', run('2 + sin( ⌫').expression, '2+');
+    equal('계산 후 ⌫', run('2 + 3 = ⌫').expression, '2+3');
+    equal('C', run('2 + 3 C').expression, '');
+    equal('역함수 표시', run('asin( 1').expression, 'sin⁻¹(1');
+
+    document.getElementById('summary').textContent =
+      failures.length ? `실패 ${failures.length} / ${total}` : `모두 통과 (${total})`;
+    for (const failure of failures) {
+      const item = document.createElement('li');
+      item.textContent = failure;
+      document.getElementById('failures').append(item);
+    }
+  </script>
+</body>
+</html>
