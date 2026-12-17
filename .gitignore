@@ -25,3 +25,6 @@ __pycache__/
 # 용량이 큰 모델·예제 사진 (필요할 때 다시 내려받기)
 /clip_b32_datacomp.ts
 /images.zip
+
+# gradio 공개 주소 인증서
+.gradio/
