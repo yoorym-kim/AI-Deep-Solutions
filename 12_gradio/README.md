@@ -11,7 +11,7 @@
 | 02 | [기본 웹앱](#02-기본-웹앱) | `inputs="text"` · `share=True` | [v12_02](v12_02_gradio.py) |
 | 03 | [번역 웹앱](#03-번역-웹앱) | `MyMemoryTranslator` | [v12_03](v12_03_gradio_trans.py) |
 | 04 | [YOLO 이미지 탐지](#04-yolo-이미지-탐지) | `gr.Image()` + YOLO | [v12_04](v12_04_gradio_yolo.py) |
-| 05 | [통합 앱 만들기](#05-통합-앱-만들기) | `gr.Blocks` · `.click()` | - |
+| 05 | [통합 앱 만들기](#05-통합-앱-만들기) | `gr.Blocks` · `.click()` | [v12_05](v12_05_gradio_block.py) |
 
 ### 📦 설치
 
@@ -187,7 +187,7 @@ return results[0].plot()[..., ::-1]        # BGR → RGB
 
 ## 05. 통합 앱 만들기
 
-02 ~ 04의 앱을 탭 3개로 묶어 하나로 만든다. 아직 실습 코드가 없어 개념과 핵심 코드만 정리했다.
+02 ~ 04의 앱을 탭 3개로 묶어 하나로 만든다.
 
 ### `gr.Interface`와 `gr.Blocks`
 
@@ -206,7 +206,7 @@ return results[0].plot()[..., ::-1]        # BGR → RGB
 
 ```python
 with gr.Blocks() as gr_web:
-    gr.Markdown("# 내가 만든 AI 앱 모음")
+    gr.Markdown("# 내가 만든 웹 모음")
 
     with gr.Tab("인사"):
         name_box = gr.Textbox(label="이름")
@@ -223,7 +223,7 @@ with gr.Blocks() as gr_web:
         img_out = gr.Image(label="탐지 결과")
         gr.Button("탐지하기").click(det_image, img_in, img_out)
 
-gr_web.launch()
+gr_web.launch(share=True)
 ```
 
 ### 배치 도구
