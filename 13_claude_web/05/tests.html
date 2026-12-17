@@ -10,6 +10,7 @@
   <script src="calculator.js"></script>
   <script src="date.js"></script>
   <script src="bmi.js"></script>
+  <script src="money.js"></script>
   <script>
     let total = 0;
     const failures = [];
@@ -52,6 +53,14 @@
     equal('30', level(30), '2단계 비만');
     equal('35', level(35), '3단계 비만');
     equal('범위 밖 입력', calculateBmi(0, 60), null);
+
+    // 더치페이·할인
+    equal('100원 올림', splitBill(10000, 3, 100), { each: 3400, collected: 10200, surplus: 200 });
+    equal('나누어떨어짐', splitBill(9000, 3, 100).surplus, 0);
+    equal('인원 0명', splitBill(9000, 0, 100), null);
+    equal('중복 할인', discountPrice(10000, 10, 10).final, 8100);
+    equal('실제 할인율', discountPrice(10000, 10, 10).effectiveRate, 19);
+    equal('100% 초과', discountPrice(10000, 110), null);
 
     // 결과
     document.getElementById('summary').textContent =

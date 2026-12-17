@@ -18,6 +18,7 @@
       <a href="#dday" data-hue="pink"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>디데이</a>
       <a href="#age" data-hue="orange"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7M3 20h18M5 15c2.300 2 4.700-2 7 0s4.700 2 7 0M12 8V6"/></svg>나이</a>
       <a href="#bmi" data-hue="green"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18a8 8 0 1 1 16 0ZM12 18l4-5"/></svg>BMI</a>
+      <a href="#money" data-hue="teal"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 15 6-6M9.500 9.500h.010M14.500 14.500h.010"/></svg>더치페이·할인</a>
     </nav>
     <button type="button" id="theme-toggle">
       <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
@@ -132,6 +133,45 @@
         </div>
       </div>
     </section>
+    <section class="view" id="view-money" data-hue="teal">
+      <div class="view-header"><h1>더치페이·할인</h1></div>
+      <div class="columns">
+        <div class="stack">
+          <form class="card stack" id="split-form">
+            <div class="view-header"><h2>더치페이</h2><button type="reset" class="quiet">입력 초기화</button></div>
+            <label>총 금액 (원)<input type="number" name="total" min="1" step="1" inputmode="numeric"></label>
+            <div class="row">
+              <label>인원<input type="number" name="people" min="1" step="1" inputmode="numeric" value="2"></label>
+              <label>올림 단위<select name="unit">
+                <option value="1">1원</option><option value="10">10원</option>
+                <option value="100" selected>100원</option><option value="1000">1,000원</option>
+              </select></label>
+            </div>
+          </form>
+          <div class="result-panel" aria-live="polite">
+            <p class="hint">한 사람당</p>
+            <div class="big" id="split-result"></div>
+            <dl class="facts" id="split-facts"></dl>
+          </div>
+        </div>
+        <div class="stack">
+          <form class="card stack" id="discount-form">
+            <div class="view-header"><h2>할인</h2><button type="reset" class="quiet">입력 초기화</button></div>
+            <label>원래 가격 (원)<input type="number" name="price" min="1" step="any" inputmode="decimal"></label>
+            <div class="row">
+              <label>할인율 (%)<input type="number" name="rate" min="0" max="100" step="any" inputmode="decimal"></label>
+              <label>추가 할인 (%)<input type="number" name="extra" min="0" max="100" step="any" inputmode="decimal"></label>
+            </div>
+          </form>
+          <div class="result-panel" aria-live="polite">
+            <p class="hint">할인된 가격</p>
+            <div class="big" id="discount-result"></div>
+            <div class="scale" id="discount-scale"></div>
+            <dl class="facts" id="discount-facts"></dl>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <script src="storage.js"></script>
@@ -144,6 +184,8 @@
   <script src="ui/age.js"></script>
   <script src="bmi.js"></script>
   <script src="ui/bmi.js"></script>
+  <script src="money.js"></script>
+  <script src="ui/money.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
