@@ -19,6 +19,7 @@
       <a href="#age" data-hue="orange"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7M3 20h18M5 15c2.300 2 4.700-2 7 0s4.700 2 7 0M12 8V6"/></svg>나이</a>
       <a href="#bmi" data-hue="green"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18a8 8 0 1 1 16 0ZM12 18l4-5"/></svg>BMI</a>
       <a href="#money" data-hue="teal"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 15 6-6M9.500 9.500h.010M14.500 14.500h.010"/></svg>더치페이·할인</a>
+      <a href="#units" data-hue="cobalt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg>단위 변환</a>
     </nav>
     <button type="button" id="theme-toggle">
       <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
@@ -172,6 +173,28 @@
         </div>
       </div>
     </section>
+    <section class="view" id="view-units" data-hue="cobalt">
+      <div class="view-header">
+        <h1>단위 변환</h1>
+        <button type="reset" class="quiet" form="units-form">입력 초기화</button>
+      </div>
+      <div class="columns">
+        <form class="card stack" id="units-form">
+          <label>종류<select name="category"></select></label>
+          <label>값<input type="number" name="value" step="any" inputmode="decimal"></label>
+          <div class="row">
+            <label>바꿀 단위<select name="from"></select></label>
+            <label>바뀐 단위<select name="to"></select></label>
+          </div>
+          <button type="button" class="primary" id="units-swap">단위 맞바꾸기</button>
+        </form>
+        <div class="result-panel" aria-live="polite">
+          <div class="big" id="units-result"></div>
+          <p class="verdict" id="units-unit"></p>
+          <dl class="facts" id="units-facts"></dl>
+        </div>
+      </div>
+    </section>
   </main>
 
   <script src="storage.js"></script>
@@ -186,6 +209,8 @@
   <script src="ui/bmi.js"></script>
   <script src="money.js"></script>
   <script src="ui/money.js"></script>
+  <script src="units.js"></script>
+  <script src="ui/units.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

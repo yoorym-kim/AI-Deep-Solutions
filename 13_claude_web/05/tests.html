@@ -11,6 +11,7 @@
   <script src="date.js"></script>
   <script src="bmi.js"></script>
   <script src="money.js"></script>
+  <script src="units.js"></script>
   <script>
     let total = 0;
     const failures = [];
@@ -61,6 +62,15 @@
     equal('중복 할인', discountPrice(10000, 10, 10).final, 8100);
     equal('실제 할인율', discountPrice(10000, 10, 10).effectiveRate, 19);
     equal('100% 초과', discountPrice(10000, 110), null);
+
+    // 단위 변환
+    equal('섭씨→화씨', convert('temperature', 100, 'c', 'f'), 212);
+    equal('화씨→섭씨', convert('temperature', 32, 'f', 'c'), 0);
+    equal('평→㎡', convert('area', 121, 'pyeong', 'm2'), 400);
+    equal('㎡→평', convert('area', 400, 'm2', 'pyeong'), 121);
+    equal('인치→cm', convert('length', 1, 'inch', 'cm'), 2.54);
+    equal('근→g', convert('weight', 1, 'geun', 'g'), 600);
+    equal('없는 단위', convert('length', 1, 'kg', 'm'), null);
 
     // 결과
     document.getElementById('summary').textContent =
