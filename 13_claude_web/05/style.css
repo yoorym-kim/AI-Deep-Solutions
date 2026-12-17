@@ -70,6 +70,7 @@ main { padding: 32px clamp(16px, 4vw, 48px); min-width: 0; }
 h1 { font-size: 24px; line-height: 32px; letter-spacing: -0.04em; }
 h2 { font-size: 16px; }
 .columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.stack .view-header { margin-bottom: 0; }
 .card { background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--radius-20); padding: 20px; }
 .stack { display: flex; flex-direction: column; gap: 14px; }
 
