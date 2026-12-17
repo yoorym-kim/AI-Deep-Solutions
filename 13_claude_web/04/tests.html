@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>연봉 계산기 테스트</title>
+</head>
+<body>
+  <h1 id="summary">실행 중</h1>
+  <ul id="failures"></ul>
+  <script src="tax-table.js"></script>
+  <script src="salary.js"></script>
+  <script>
+    let total = 0;
+    const failures = [];
+
+    function equal(name, actual, expected) {
+      total++;
+      if (actual !== expected) failures.push(`${name}: 기대 ${expected}, 실제 ${actual}`);
+    }
+
+    const base = { annual: 36000000, severance: false, nontax: 200000, family: 1, children: 0, year: 2027 };
+    const calc = (change) => calculateSalary({ ...base, ...change });
+
+    const result = calc({});
+    equal('월 지급액', result.gross, 3000000);
+    equal('국민연금', result.pension, 140000);
+    equal('건강보험', result.health, 100660);
+    equal('장기요양', result.care, 13990);
+    equal('고용보험', result.employment, 25200);
+    equal('소득세', result.tax, 56800);
+    equal('지방소득세', result.localTax, 5680);
+    equal('공제 합계', result.deduction, 342330);
+    equal('실수령액', result.net, 2657670);
+
+    equal('2026 국민연금', calc({ year: 2026 }).pension, 133000);
+    equal('2026 장기요양', calc({ year: 2026 }).care, 13220);
+    equal('퇴직금 포함은 13으로 나눔', calc({ annual: 39000000, severance: true }).gross, 3000000);
+    equal('국민연금 상한', calc({ annual: 200000000 }).pension, 329500);
+    equal('국민연금 하한', calc({ annual: 3600000 }).pension, 20500);
+    equal('전액 비과세면 공제 없음', calc({ annual: 2400000 }).deduction, 0);
+
+    equal('간이세액표 300만 1명', incomeTax(3000000, 1, 0), 74350);
+    equal('간이세액표 500만 4명', incomeTax(5000000, 4, 0), 219100);
+    equal('구간 경계 바로 아래', incomeTax(2999999, 1, 0) < 74350, true);
+    equal('표 최저 구간 미만', incomeTax(769999, 1, 0), 0);
+    equal('1,000만 원', incomeTax(10000000, 1, 0), 1507400);
+    equal('1,000만 원 초과', incomeTax(12000000, 1, 0), 2218400);
+    equal('자녀 1명 공제', incomeTax(5000000, 4, 1), 219100 - 20830);
+    equal('자녀 3명 공제', incomeTax(5000000, 4, 3), 219100 - 79160);
+    equal('세액은 음수가 되지 않음', incomeTax(2000000, 4, 3), 0);
+    equal('11명 초과', incomeTax(10000000, 12, 0), 960840 - (990840 - 960840));
+
+    const error = (change) => validateSalary({ ...base, ...change }) !== '';
+    equal('정상 입력', error({}), false);
+    equal('연봉 없음', error({ annual: NaN }), true);
+    equal('가족 0명', error({ family: 0 }), true);
+    equal('자녀가 가족 수 이상', error({ family: 2, children: 2 }), true);
+
+    document.getElementById('summary').textContent =
+      failures.length ? `${failures.length}/${total} 실패` : `${total}개 모두 통과`;
+    for (const message of failures) {
+      const item = document.createElement('li');
+      item.textContent = message;
+      document.getElementById('failures').append(item);
+    }
+  </script>
+</body>
+</html>
