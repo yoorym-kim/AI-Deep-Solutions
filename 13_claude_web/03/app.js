@@ -41,9 +41,21 @@ document.addEventListener('keydown', (e) => {
   if (e.ctrlKey || e.metaKey || e.altKey || $('panel-sci').hidden) return;
   const key = KEY_MAP[e.key] || (DIRECT_KEYS.test(e.key) ? e.key : null);
   if (!key) return;
+  // 탭 버튼의 Enter는 탭 전환에 쓴다
+  if (e.key === 'Enter' && e.target.closest('.tabs')) return;
   // Enter가 포커스된 버튼을 한 번 더 누르지 않게 한다
   e.preventDefault();
   handle(key);
+});
+
+const tabs = document.querySelectorAll('.tab');
+tabs.forEach((tab) => {
+  tab.addEventListener('click', () => {
+    tabs.forEach((other) => {
+      other.setAttribute('aria-pressed', other === tab);
+      $(other.dataset.panel).hidden = other !== tab;
+    });
+  });
 });
 
 render();

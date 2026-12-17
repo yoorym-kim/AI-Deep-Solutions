@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>공학용 계산기</title>
+  <title>레트로 계산기</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -12,6 +12,11 @@
       <h1>RETRO<span>SCIENTIFIC</span></h1>
       <div class="solar" aria-hidden="true"></div>
     </header>
+
+    <nav class="tabs" aria-label="계산기 종류">
+      <button type="button" class="tab" data-panel="panel-sci" aria-pressed="true">공학</button>
+      <button type="button" class="tab" data-panel="panel-fin" aria-pressed="false">금융</button>
+    </nav>
 
     <section id="panel-sci">
       <div class="lcd" aria-live="polite">
@@ -66,9 +71,68 @@
         <button type="button" class="key equals" data-key="=">=</button>
       </div>
     </section>
+
+    <section id="panel-fin" hidden>
+      <form id="fin-form" novalidate>
+        <label>원금 (원)
+          <input type="number" name="principal" value="10000000" min="0" step="any" inputmode="decimal">
+        </label>
+        <label>연이율 (%)
+          <input type="number" name="rate" value="7" min="0" max="100" step="any" inputmode="decimal">
+        </label>
+        <label>기간 (년)
+          <input type="number" name="years" value="10" min="1" max="100" step="1" inputmode="numeric">
+        </label>
+        <label>복리 주기
+          <select name="frequency">
+            <option value="1">연복리</option>
+            <option value="4">분기복리</option>
+            <option value="12" selected>월복리</option>
+            <option value="365">일복리</option>
+          </select>
+        </label>
+        <label class="wide">월 적립금 (원, 매월 말 납입)
+          <input type="number" name="monthly" value="500000" min="0" step="any" inputmode="decimal">
+        </label>
+        <button type="submit" class="key equals wide">복리 계산</button>
+      </form>
+      <p id="fin-error" role="alert"></p>
+
+      <div id="fin-output" hidden>
+        <div class="lcd summary" aria-live="polite">
+          <div class="mode">최종 금액</div>
+          <div id="fin-total" class="result"></div>
+          <dl>
+            <div><dt>총 납입액</dt><dd id="fin-paid"></dd></div>
+            <div><dt>총 이자</dt><dd id="fin-interest"></dd></div>
+          </dl>
+        </div>
+
+        <figure class="card">
+          <figcaption>연도별 평가액</figcaption>
+          <ul class="legend">
+            <li><i class="paid"></i>납입액</li>
+            <li><i class="interest"></i>이자</li>
+          </ul>
+          <div class="chart">
+            <svg id="fin-chart" viewBox="0 0 360 200" role="img" aria-label="연도별 납입액과 이자 막대그래프. 값은 아래 표에 있습니다."></svg>
+            <div id="fin-tooltip" class="tooltip" hidden></div>
+          </div>
+        </figure>
+
+        <div class="card table-wrap">
+          <table>
+            <thead><tr><th>연차</th><th>납입액</th><th>이자</th><th>평가액</th></tr></thead>
+            <tbody id="fin-rows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
   </main>
 
   <script src="calculator.js"></script>
   <script src="app.js"></script>
+  <script src="finance.js"></script>
+  <script src="finance-ui.js"></script>
 </body>
 </html>
