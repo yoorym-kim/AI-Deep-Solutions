@@ -39,7 +39,16 @@
       <button data-key="=" class="equals">=</button>
     </div>
   </main>
+  <aside class="history" aria-labelledby="history-title">
+    <div class="history-header">
+      <h2 id="history-title">계산 기록</h2>
+      <button type="button" id="history-clear">전체 삭제</button>
+    </div>
+    <p id="history-empty">아직 기록이 없습니다.</p>
+    <ul id="history-list"></ul>
+  </aside>
   <script src="calculator.js"></script>
+  <script src="history.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
