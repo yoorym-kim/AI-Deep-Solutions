@@ -17,6 +17,7 @@
       <a href="#basic" data-hue="blue"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8.5 7.5h7M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/></svg>기본 계산기</a>
       <a href="#dday" data-hue="pink"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>디데이</a>
       <a href="#age" data-hue="orange"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7M3 20h18M5 15c2.300 2 4.700-2 7 0s4.700 2 7 0M12 8V6"/></svg>나이</a>
+      <a href="#bmi" data-hue="green"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18a8 8 0 1 1 16 0ZM12 18l4-5"/></svg>BMI</a>
     </nav>
     <button type="button" id="theme-toggle">
       <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
@@ -112,6 +113,25 @@
         </div>
       </div>
     </section>
+    <section class="view" id="view-bmi" data-hue="green">
+      <div class="view-header">
+        <h1>BMI</h1>
+        <button type="reset" class="quiet" form="bmi-form">입력 초기화</button>
+      </div>
+      <div class="columns">
+        <form class="card stack" id="bmi-form">
+          <label>키 (cm)<input type="number" name="height" min="50" max="250" step="any" inputmode="decimal"></label>
+          <label>몸무게 (kg)<input type="number" name="weight" min="10" max="400" step="any" inputmode="decimal"></label>
+          <p class="hint">대한비만학회 성인 기준입니다. 근육량과 체형은 반영하지 않습니다.</p>
+        </form>
+        <div class="result-panel" aria-live="polite">
+          <div class="big" id="bmi-result"></div>
+          <p class="verdict" id="bmi-verdict"></p>
+          <div class="scale" id="bmi-scale"></div>
+          <dl class="facts" id="bmi-facts"></dl>
+        </div>
+      </div>
+    </section>
   </main>
 
   <script src="storage.js"></script>
@@ -122,6 +142,8 @@
   <script src="date.js"></script>
   <script src="ui/dday.js"></script>
   <script src="ui/age.js"></script>
+  <script src="bmi.js"></script>
+  <script src="ui/bmi.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

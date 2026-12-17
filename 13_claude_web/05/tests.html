@@ -9,6 +9,7 @@
   <ul id="failures"></ul>
   <script src="calculator.js"></script>
   <script src="date.js"></script>
+  <script src="bmi.js"></script>
   <script>
     let total = 0;
     const failures = [];
@@ -39,6 +40,18 @@
     equal('2월 29일생 평년 3월 1일', ageInfo('2000-02-29', '2027-03-01').age, 27);
     equal('2월 29일생 다음 생일', ageInfo('2000-02-29', '2026-12-17').nextBirthday, '2027-03-01');
     equal('미래 생일', ageInfo('2027-01-01', '2026-12-17'), null);
+
+    // BMI
+    equal('BMI 값', calculateBmi(170, 65).bmi, 22.5);
+    const level = (bmi) => calculateBmi(100, bmi).name;
+    equal('18.4', level(18.4), '저체중');
+    equal('18.5', level(18.5), '정상');
+    equal('22.9', level(22.9), '정상');
+    equal('23', level(23), '비만 전 단계');
+    equal('25', level(25), '1단계 비만');
+    equal('30', level(30), '2단계 비만');
+    equal('35', level(35), '3단계 비만');
+    equal('범위 밖 입력', calculateBmi(0, 60), null);
 
     // 결과
     document.getElementById('summary').textContent =

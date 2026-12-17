@@ -138,6 +138,8 @@ label.check { flex-direction: row; align-items: center; gap: 8px; }
 .entry small { color: var(--text-light); font-size: 13px; }
 .list li strong { font-variant-numeric: tabular-nums; }
 
+.scale-labels span { text-align: left; }
+
 @media (max-width: 720px) {
   body { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
   .sidebar { z-index: 10; height: auto; min-width: 0; gap: 8px; padding: 10px 12px; border-right: 0; border-bottom: 1px solid var(--border); display: grid; grid-template-columns: 1fr auto; }
