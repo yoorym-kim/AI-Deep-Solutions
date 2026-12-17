@@ -113,6 +113,26 @@ label.check { flex-direction: row; align-items: center; gap: 8px; }
 .scale-labels { display: flex; gap: 2px; margin-top: 6px; font-size: 11px; color: var(--text-light); text-align: center; }
 .scale-labels span { overflow: hidden; white-space: nowrap; }
 
+/* 목록 */
+.list { list-style: none; display: flex; flex-direction: column; gap: 4px; max-height: 440px; overflow-y: auto; }
+.list li { display: flex; align-items: center; gap: 8px; }
+.icon-button { display: grid; place-items: center; width: 32px; height: 32px; flex: none; border-radius: var(--radius-8); color: var(--text-lighter); }
+.icon-button:hover { background: var(--fill-neutral); color: var(--danger); }
+
+/* 기본 계산기 */
+.display { min-height: 0; padding: 16px 20px; margin-bottom: 12px; text-align: right; }
+.display .hint { min-height: 22px; overflow-wrap: anywhere; }
+.keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.keys button { display: grid; place-items: center; min-height: 56px; border-radius: var(--radius-16); background: var(--fill-neutral); font-size: 20px; }
+.keys button:hover { background: var(--fill-neutral-heavy); }
+.keys .func { color: var(--text-light); }
+.keys .op { background: var(--blue-tint); color: var(--primary); font-weight: 700; }
+.keys .equals { background: var(--primary); color: var(--on-primary); font-weight: 700; }
+.keys .equals:hover { background: var(--primary-hover); }
+.recall { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-end; padding: 6px 10px; border-radius: var(--radius-12); overflow-wrap: anywhere; }
+.recall span { color: var(--text-light); font-size: 13px; }
+.recall:hover { background: var(--fill-neutral); }
+
 @media (max-width: 720px) {
   body { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
   .sidebar { z-index: 10; height: auto; min-width: 0; gap: 8px; padding: 10px 12px; border-right: 0; border-bottom: 1px solid var(--border); display: grid; grid-template-columns: 1fr auto; }

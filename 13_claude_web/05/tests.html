@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>생활 계산기 테스트</title>
+</head>
+<body>
+  <h1 id="summary">실행 중</h1>
+  <ul id="failures"></ul>
+  <script src="calculator.js"></script>
+  <script>
+    let total = 0;
+    const failures = [];
+
+    function equal(name, actual, expected) {
+      total++;
+      const [a, b] = [JSON.stringify(actual), JSON.stringify(expected)];
+      if (a !== b) failures.push(`${name}: 기대 ${b}, 실제 ${a}`);
+    }
+
+    // 기본 계산기
+    const run = (keys) => [...keys].reduce(press, createState()).current;
+    equal('곱셈 우선', run('2+3×4='), '14');
+    equal('소수 오차', run('0.1+0.2='), '0.3');
+    equal('0으로 나누기', run('1÷0='), '오류');
+
+    // 결과
+    document.getElementById('summary').textContent =
+      failures.length ? `${total}개 중 ${failures.length}개 실패` : `${total}개 모두 통과`;
+    document.getElementById('failures').append(...failures.map((text) =>
+      Object.assign(document.createElement('li'), { textContent: text })));
+  </script>
+</body>
+</html>

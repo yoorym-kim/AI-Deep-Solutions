@@ -26,10 +26,52 @@
   <main>
     <section class="view" id="view-basic" data-hue="blue">
       <div class="view-header"><h1>기본 계산기</h1></div>
+      <div class="columns">
+        <div class="card calculator">
+          <div class="result-panel display" aria-live="polite">
+            <div id="expression" class="hint"></div>
+            <div id="result" class="big">0</div>
+          </div>
+          <div class="keys">
+            <button type="button" data-key="C" class="func">C</button>
+            <button type="button" data-key="±" class="func" aria-label="부호 바꾸기">±</button>
+            <button type="button" data-key="%" class="func">%</button>
+            <button type="button" data-key="÷" class="op">÷</button>
+            <button type="button" data-key="7">7</button>
+            <button type="button" data-key="8">8</button>
+            <button type="button" data-key="9">9</button>
+            <button type="button" data-key="×" class="op">×</button>
+            <button type="button" data-key="4">4</button>
+            <button type="button" data-key="5">5</button>
+            <button type="button" data-key="6">6</button>
+            <button type="button" data-key="−" class="op">−</button>
+            <button type="button" data-key="1">1</button>
+            <button type="button" data-key="2">2</button>
+            <button type="button" data-key="3">3</button>
+            <button type="button" data-key="+" class="op">+</button>
+            <button type="button" data-key="0">0</button>
+            <button type="button" data-key=".">.</button>
+            <button type="button" data-key="⌫" aria-label="지우기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6-7Z"/><path d="m11 9 6 6M17 9l-6 6"/></svg></button>
+            <button type="button" data-key="=" class="equals">=</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="view-header">
+            <h2>계산 기록</h2>
+            <button type="button" class="quiet" id="history-clear">전체 삭제</button>
+          </div>
+          <p class="hint" id="history-empty">계산하고 =를 누르면 여기에 남습니다.</p>
+          <ul class="list" id="history-list"></ul>
+        </div>
+      </div>
     </section>
   </main>
 
   <script src="storage.js"></script>
+  <script src="calculator.js"></script>
+  <script src="history.js"></script>
+  <script src="ui/common.js"></script>
+  <script src="ui/basic.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
