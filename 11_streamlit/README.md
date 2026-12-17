@@ -9,7 +9,7 @@
 |:---:|---|---|---|
 | 01 | [개요와 실행](#01-개요와-실행) | `streamlit run` · `st.*` 함수 | - |
 | 02 | [CCTV 실시간 탐지](#02-cctv-실시간-탐지) | `st.empty()` + YOLO | [v11_02](v11_02_streamlit_basic.py) |
-| 03 | [영상 + 실시간 그래프](#03-영상--실시간-그래프) | `bar_chart()` · `@st.cache_resource` | - |
+| 03 | [영상 + 실시간 그래프](#03-영상--실시간-그래프) | `bar_chart()` · `@st.cache_resource` | [v11_03](v11_03_streamlit_graph.py) |
 
 ### 📦 설치
 
@@ -95,7 +95,7 @@ while cap.isOpened():
 
 ## 03. 영상 + 실시간 그래프
 
-위에는 CCTV 영상, 아래에는 탐지한 개수 그래프를 보여준다. 아직 실습 코드가 없어 개념과 핵심 코드만 정리했다.
+위에는 CCTV 영상, 아래에는 탐지한 개수 그래프를 보여준다.
 
 ### 화면 나누기
 
@@ -121,11 +121,11 @@ model = load_model()
 ### 탐지 결과를 그래프로
 
 ```python
-result = model(frame)[0]                                   # 사진 1장이어도 리스트로 나와 [0]으로 꺼냄
-labels = [model.names[int(c)] for c in result.boxes.cls]   # 클래스 번호 → 이름
+results = model(frame)[0]                                   # 사진 1장이어도 리스트로 나와 [0]으로 꺼냄
+labels = [model.names[int(c)] for c in results.boxes.cls]   # 클래스 번호 → 이름
 counts = pd.Series(labels, dtype=str).value_counts()       # 이름별 개수
 
-frame_box.image(result.plot(), channels="BGR")
+frame_box.image(results.plot(), channels="BGR")
 chart_box.bar_chart(counts)
 ```
 
