@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>공학용 계산기</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="device">
+    <header class="brand">
+      <h1>RETRO<span>SCIENTIFIC</span></h1>
+      <div class="solar" aria-hidden="true"></div>
+    </header>
+
+    <section id="panel-sci">
+      <div class="lcd" aria-live="polite">
+        <div id="mode" class="mode">DEG</div>
+        <div id="expression" class="expression"></div>
+        <div id="result" class="result">0</div>
+      </div>
+
+      <div class="keys sci-keys">
+        <button type="button" id="angle" class="key fn">DEG</button>
+        <button type="button" class="key fn" data-key="sin(">sin</button>
+        <button type="button" class="key fn" data-key="cos(">cos</button>
+        <button type="button" class="key fn" data-key="tan(">tan</button>
+        <button type="button" class="key fn" data-key="π">π</button>
+
+        <button type="button" class="key fn" data-key="e">e</button>
+        <button type="button" class="key fn" data-key="asin(">sin⁻¹</button>
+        <button type="button" class="key fn" data-key="acos(">cos⁻¹</button>
+        <button type="button" class="key fn" data-key="atan(">tan⁻¹</button>
+        <button type="button" class="key fn" data-key="!">n!</button>
+
+        <button type="button" class="key fn" data-key="^">x^y</button>
+        <button type="button" class="key fn" data-key="√(">√</button>
+        <button type="button" class="key fn" data-key="log(">log</button>
+        <button type="button" class="key fn" data-key="ln(">ln</button>
+        <button type="button" class="key fn" data-key="%">%</button>
+      </div>
+
+      <div class="keys main-keys">
+        <button type="button" class="key" data-key="7">7</button>
+        <button type="button" class="key" data-key="8">8</button>
+        <button type="button" class="key" data-key="9">9</button>
+        <button type="button" class="key clear" data-key="⌫" aria-label="지우기">⌫</button>
+        <button type="button" class="key clear" data-key="C">AC</button>
+
+        <button type="button" class="key" data-key="4">4</button>
+        <button type="button" class="key" data-key="5">5</button>
+        <button type="button" class="key" data-key="6">6</button>
+        <button type="button" class="key op" data-key="×">×</button>
+        <button type="button" class="key op" data-key="÷">÷</button>
+
+        <button type="button" class="key" data-key="1">1</button>
+        <button type="button" class="key" data-key="2">2</button>
+        <button type="button" class="key" data-key="3">3</button>
+        <button type="button" class="key op" data-key="+">+</button>
+        <button type="button" class="key op" data-key="−">−</button>
+
+        <button type="button" class="key" data-key="0">0</button>
+        <button type="button" class="key" data-key=".">.</button>
+        <button type="button" class="key op" data-key="(">(</button>
+        <button type="button" class="key op" data-key=")">)</button>
+        <button type="button" class="key equals" data-key="=">=</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="calculator.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
