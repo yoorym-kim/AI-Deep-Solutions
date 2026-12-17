@@ -8,6 +8,7 @@
   <h1 id="summary">실행 중</h1>
   <ul id="failures"></ul>
   <script src="calculator.js"></script>
+  <script src="finance.js"></script>
   <script>
     let total = 0;
     const failures = [];
@@ -63,6 +64,26 @@
     equal('계산 후 ⌫', run('2 + 3 = ⌫').expression, '2+3');
     equal('C', run('2 + 3 C').expression, '');
     equal('역함수 표시', run('asin( 1').expression, 'sin⁻¹(1');
+
+    // 복리 계산
+    const base = { principal: 1000000, rate: 10, years: 2, frequency: 1, monthly: 0 };
+    const won = (input) => Math.round(compound({ ...base, ...input }).total);
+
+    equal('연복리 2년', won({}), 1210000);
+    equal('월복리 1년', won({ years: 1, rate: 12, frequency: 12 }), 1126825);
+    equal('무이자 적립', won({ rate: 0, years: 1, monthly: 100000 }), 2200000);
+    equal('월말 납입', won({ principal: 0, rate: 12, years: 1, frequency: 12, monthly: 100000 }), 1268250);
+    equal('총 납입액', compound({ ...base, monthly: 1000 }).paid, 1024000);
+    equal('연도별 행 수', compound({ ...base, years: 30 }).yearly.length, 30);
+    equal('정상 입력', validateInput(base), '');
+    for (const [name, input] of [
+      ['음수 원금', { principal: -1 }],
+      ['빈 연이율', { rate: NaN }],
+      ['소수 기간', { years: 1.5 }],
+      ['기간 0', { years: 0 }],
+      ['잘못된 주기', { frequency: 2 }],
+      ['음수 적립금', { monthly: -1 }],
+    ]) equal(name, validateInput({ ...base, ...input }) !== '', true);
 
     document.getElementById('summary').textContent =
       failures.length ? `실패 ${failures.length} / ${total}` : `모두 통과 (${total})`;
