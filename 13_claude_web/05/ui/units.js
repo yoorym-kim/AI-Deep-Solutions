@@ -18,10 +18,11 @@
   }
 
   category.replaceChildren(...Object.entries(UNITS).map(([key, { name }]) => option(key, name)));
+  // 기본 선택은 저장값을 고르기 전에 정해야 저장값을 덮어쓰지 않는다
+  [...category.options].find((item) => item.value === 'area').defaultSelected = true;
   // 저장된 단위를 복원하려면 먼저 저장된 종류의 목록이 있어야 한다
   const saved = loadValue('units', {}).category;
   category.value = Object.hasOwn(UNITS, saved) ? saved : 'area';
-  [...category.options].find((item) => item.value === 'area').defaultSelected = true;
   fillUnits();
 
   // bindForm보다 먼저 등록해야 목록을 바꾼 뒤에 값이 저장된다
