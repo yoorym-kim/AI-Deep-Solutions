@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>연봉 실수령액 계산기</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@600;800&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>연봉 실수령액 계산기</h1>
+
+    <form id="form" autocomplete="off" novalidate>
+      <div class="salary-field">
+        <label for="annual">연봉</label>
+        <div class="money">
+          <input id="annual" name="annual" type="text" inputmode="numeric" placeholder="40,000,000" aria-describedby="annual-hint">
+          <span>원</span>
+        </div>
+        <p id="annual-hint" class="hint">세금을 떼기 전 금액을 입력하세요.</p>
+      </div>
+
+      <details>
+        <summary>상세 조건</summary>
+        <div class="options">
+          <fieldset>
+            <legend>기준 연도</legend>
+            <label><input type="radio" name="year" value="2027" checked> 2027년</label>
+            <label><input type="radio" name="year" value="2026"> 2026년</label>
+          </fieldset>
+          <label class="check"><input type="checkbox" name="severance"> 연봉에 퇴직금이 포함돼 있어요</label>
+          <label class="row">월 비과세액(식대 등)
+            <span class="money small"><input name="nontax" type="text" inputmode="numeric" value="200,000"><span>원</span></span>
+          </label>
+          <label class="row">부양가족 수(본인 포함)
+            <input name="family" type="number" min="1" max="20" value="1">
+          </label>
+          <label class="row">그중 8~20세 자녀 수
+            <input name="children" type="number" min="0" max="19" value="0">
+          </label>
+        </div>
+      </details>
+    </form>
+
+    <p id="error" class="error" role="alert"></p>
+
+    <div id="slips" class="slips"></div>
+
+    <footer>
+      <p>예상 금액이며 실제 급여명세서와 다를 수 있습니다. 소득세는 2026년 2월 개정 근로소득 간이세액표(100%)를 따릅니다.</p>
+      <p>2027년 고용보험료율은 확정 전이라 0.9%로, 건강보험 상·하한은 2026년 값으로 계산합니다. 연말정산 결과는 반영하지 않습니다.</p>
+    </footer>
+  </main>
+
+  <template id="slip-template">
+    <section class="slip" aria-live="polite">
+      <h2>급여명세서</h2>
+      <p class="period"></p>
+      <table>
+        <tbody>
+          <tr class="gross"><th scope="row">월 지급액</th><td data-key="gross"></td></tr>
+        </tbody>
+        <tbody class="deductions">
+          <tr><th scope="row">국민연금</th><td data-key="pension"></td></tr>
+          <tr><th scope="row">건강보험</th><td data-key="health"></td></tr>
+          <tr><th scope="row">장기요양보험</th><td data-key="care"></td></tr>
+          <tr><th scope="row">고용보험</th><td data-key="employment"></td></tr>
+          <tr><th scope="row">소득세</th><td data-key="tax"></td></tr>
+          <tr><th scope="row">지방소득세</th><td data-key="localTax"></td></tr>
+          <tr class="sum"><th scope="row">공제 합계</th><td data-key="deduction"></td></tr>
+        </tbody>
+      </table>
+      <div class="net">
+        <span>월 실수령액</span>
+        <strong data-key="net"></strong>
+        <span class="stamp" aria-hidden="true">지급</span>
+      </div>
+      <p class="yearly">12개월 합계 <b data-key="yearly"></b></p>
+    </section>
+  </template>
+
+  <script src="tax-table.js"></script>
+  <script src="salary.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
