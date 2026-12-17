@@ -8,6 +8,7 @@
   <h1 id="summary">실행 중</h1>
   <ul id="failures"></ul>
   <script src="calculator.js"></script>
+  <script src="date.js"></script>
   <script>
     let total = 0;
     const failures = [];
@@ -23,6 +24,21 @@
     equal('곱셈 우선', run('2+3×4='), '14');
     equal('소수 오차', run('0.1+0.2='), '0.3');
     equal('0으로 나누기', run('1÷0='), '오류');
+
+    // 디데이·나이
+    equal('당일', dday('2026-12-17', '2026-12-17').label, 'D-Day');
+    equal('미래', dday('2026-12-25', '2026-12-17').label, 'D-8');
+    equal('과거', dday('2026-12-10', '2026-12-17').label, 'D+7');
+    equal('당일을 1일로', dday('2026-12-17', '2026-12-17', true).label, 'D+1');
+    equal('윤년을 건너는 날수', dday('2028-03-01', '2028-02-28').days, 2);
+    equal('없는 날짜', dday('2026-02-30', '2026-12-17'), null);
+    equal('생일 전날', ageInfo('2000-12-18', '2026-12-17').age, 25);
+    equal('생일 당일', ageInfo('2000-12-17', '2026-12-17').age, 26);
+    equal('연 나이', ageInfo('2000-12-18', '2026-12-17').yearAge, 26);
+    equal('2월 29일생 평년 2월 28일', ageInfo('2000-02-29', '2027-02-28').age, 26);
+    equal('2월 29일생 평년 3월 1일', ageInfo('2000-02-29', '2027-03-01').age, 27);
+    equal('2월 29일생 다음 생일', ageInfo('2000-02-29', '2026-12-17').nextBirthday, '2027-03-01');
+    equal('미래 생일', ageInfo('2027-01-01', '2026-12-17'), null);
 
     // 결과
     document.getElementById('summary').textContent =

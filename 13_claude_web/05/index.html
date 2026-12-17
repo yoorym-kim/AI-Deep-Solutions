@@ -15,6 +15,8 @@
     <p class="brand">생활 계산기</p>
     <nav class="nav" aria-label="계산기">
       <a href="#basic" data-hue="blue"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8.5 7.5h7M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/></svg>기본 계산기</a>
+      <a href="#dday" data-hue="pink"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>디데이</a>
+      <a href="#age" data-hue="orange"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7M3 20h18M5 15c2.300 2 4.700-2 7 0s4.700 2 7 0M12 8V6"/></svg>나이</a>
     </nav>
     <button type="button" id="theme-toggle">
       <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
@@ -65,6 +67,51 @@
         </div>
       </div>
     </section>
+    <section class="view" id="view-dday" data-hue="pink">
+      <div class="view-header">
+        <h1>디데이</h1>
+        <button type="reset" class="quiet" form="dday-form">입력 초기화</button>
+      </div>
+      <div class="columns">
+        <form class="card stack" id="dday-form">
+          <label>일정 이름<input name="title" maxlength="40" placeholder="예: 여행 출발" autocomplete="off"></label>
+          <label>날짜<input type="date" name="date" min="1900-01-01" max="9999-12-31"></label>
+          <label class="check"><input type="checkbox" name="countFromOne">시작한 날을 1일로 세기 (기념일)</label>
+          <button type="button" class="primary" id="dday-add">일정 저장</button>
+        </form>
+        <div class="stack">
+          <div class="result-panel" aria-live="polite">
+            <div class="big" id="dday-result"></div>
+            <p class="hint" id="dday-hint"></p>
+          </div>
+          <div class="card">
+            <h2>저장한 일정</h2>
+            <p class="hint" id="dday-empty">날짜를 고르고 일정을 저장하면 여기에 모입니다.</p>
+            <ul class="list" id="dday-list"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="view" id="view-age" data-hue="orange">
+      <div class="view-header">
+        <h1>나이</h1>
+        <button type="reset" class="quiet" form="age-form">입력 초기화</button>
+      </div>
+      <div class="columns">
+        <form class="card stack" id="age-form">
+          <label>생년월일<input type="date" name="birth" min="1900-01-01"></label>
+        </form>
+        <div class="result-panel" aria-live="polite">
+          <div class="big" id="age-result"></div>
+          <p class="hint" id="age-hint"></p>
+          <div id="age-detail">
+            <div class="scale" id="age-scale"></div>
+            <p class="verdict" id="age-next"></p>
+            <dl class="facts" id="age-facts"></dl>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <script src="storage.js"></script>
@@ -72,6 +119,9 @@
   <script src="history.js"></script>
   <script src="ui/common.js"></script>
   <script src="ui/basic.js"></script>
+  <script src="date.js"></script>
+  <script src="ui/dday.js"></script>
+  <script src="ui/age.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

@@ -19,6 +19,29 @@ function removeButton(label, onClick) {
 const formatNumber = (value, digits = 0) =>
   value.toLocaleString('ko-KR', { maximumFractionDigits: digits });
 
+// 눈금 막대. segments: [{ size, color, label }], position: 0~1 (null이면 표시 없음)
+function renderScale(container, segments, position = null) {
+  const track = createElement('div', { className: 'scale-track' });
+  const labels = createElement('div', { className: 'scale-labels' });
+  for (const { size, color, label } of segments) {
+    const bar = createElement('span');
+    bar.style.flex = `${size} 1 0`;
+    if (color) bar.style.background = color;
+    track.append(bar);
+    if (label !== undefined) {
+      const text = createElement('span', { textContent: label });
+      text.style.flex = `${size} 1 0`;
+      labels.append(text);
+    }
+  }
+  container.replaceChildren(track, labels);
+  if (position !== null) {
+    const marker = createElement('i', { className: 'scale-marker' });
+    marker.style.left = `${Math.min(Math.max(position, 0), 1) * 100}%`;
+    container.append(marker);
+  }
+}
+
 function setFacts(list, facts) {
   list.replaceChildren(...facts.flatMap(([term, value]) => [
     createElement('dt', { textContent: term }),
