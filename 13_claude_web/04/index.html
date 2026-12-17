@@ -23,6 +23,16 @@
         <p id="annual-hint" class="hint">세금을 떼기 전 금액을 입력하세요.</p>
       </div>
 
+      <button type="button" id="compare-toggle" class="compare-toggle" aria-expanded="false">다른 연봉과 비교하기</button>
+      <div id="compare-field" class="salary-field" hidden>
+        <label for="compare">비교할 연봉</label>
+        <div class="money">
+          <input id="compare" name="compare" type="text" inputmode="numeric" placeholder="45,000,000" aria-describedby="compare-hint">
+          <span>원</span>
+        </div>
+        <p id="compare-hint" class="hint">아래 상세 조건을 똑같이 적용합니다.</p>
+      </div>
+
       <details>
         <summary>상세 조건</summary>
         <div class="options">
@@ -46,6 +56,8 @@
     </form>
 
     <p id="error" class="error" role="alert"></p>
+
+    <p id="difference" class="difference" role="status"></p>
 
     <div id="slips" class="slips"></div>
 

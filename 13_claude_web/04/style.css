@@ -56,6 +56,25 @@ legend { float: left; margin-right: auto; padding: 0; }
 .row input[type="number"] { width: 72px; }
 .money.small input { width: 110px; }
 
+.compare-toggle {
+  margin-bottom: 12px;
+  padding: 7px 12px;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--ink);
+  font: 500 0.9375rem "IBM Plex Sans KR", "Malgun Gothic", sans-serif;
+  cursor: pointer;
+}
+
+.difference { margin: 16px 0 0; font-size: 1.125rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.difference:empty { display: none; }
+
+@media (min-width: 760px) {
+  main.comparing { max-width: 880px; }
+  .comparing .slips { grid-template-columns: 1fr 1fr; }
+}
+
 .error { margin: 12px 0 0; padding: 10px 12px; background: var(--stamp); color: #fff; }
 .error:empty { display: none; }
 

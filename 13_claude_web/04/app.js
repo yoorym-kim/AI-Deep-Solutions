@@ -48,21 +48,63 @@ function readConditions() {
   };
 }
 
+const toggle = document.getElementById('compare-toggle');
+const compareField = document.getElementById('compare-field');
+const difference = document.getElementById('difference');
 const mainSlip = createSlip();
+let compareSlip = null;
+
+const signed = (value) => `${value > 0 ? '+' : ''}${won(value)}`;
+
+// 입력 칸 하나를 읽어 안내 문구를 갱신하고 계산한다
+function calculateField(name, conditions, emptyHint) {
+  const annual = toNumber(form.elements[name].value);
+  const empty = Number.isNaN(annual);
+  const error = empty ? '' : validateSalary({ ...conditions, annual });
+  document.getElementById(`${name}-hint`).textContent = empty ? emptyHint : readable(annual);
+  const result = empty || error ? null : calculateSalary({ ...conditions, annual });
+  return { result, error };
+}
 
 function update() {
   const conditions = readConditions();
-  const annual = toNumber(form.elements.annual.value);
-  const empty = Number.isNaN(annual);
-  const error = empty ? '' : validateSalary({ ...conditions, annual });
+  const period = `${conditions.year}년 기준`;
+  const main = calculateField('annual', conditions, '세금을 떼기 전 금액을 입력하세요.');
+  renderSlip(mainSlip, main.result, period);
 
-  errorBox.textContent = error;
-  document.getElementById('annual-hint').textContent =
-    empty ? '세금을 떼기 전 금액을 입력하세요.' : readable(annual);
+  let other = { result: null, error: '' };
+  if (compareSlip) {
+    other = calculateField('compare', conditions, '아래 상세 조건을 똑같이 적용합니다.');
+    renderSlip(compareSlip, other.result, `비교 연봉, ${period}`);
+  }
+  errorBox.textContent = main.error || other.error;
 
-  const result = empty || error ? null : calculateSalary({ ...conditions, annual });
-  renderSlip(mainSlip, result, `${conditions.year}년 기준`);
+  if (main.result && other.result) {
+    const monthly = other.result.net - main.result.net;
+    difference.textContent = monthly
+      ? `비교 연봉의 실수령액 차이: 월 ${signed(monthly)}, 12개월 ${signed(monthly * 12)}`
+      : '두 연봉의 실수령액이 같습니다.';
+  } else {
+    difference.textContent = '';
+  }
 }
+
+toggle.addEventListener('click', () => {
+  const opening = !compareSlip;
+  if (opening) {
+    compareSlip = createSlip();
+  } else {
+    compareSlip.remove();
+    compareSlip = null;
+    form.elements.compare.value = '';
+  }
+  compareField.hidden = !opening;
+  slips.parentElement.classList.toggle('comparing', opening);
+  toggle.setAttribute('aria-expanded', String(opening));
+  toggle.textContent = opening ? '비교 닫기' : '다른 연봉과 비교하기';
+  update();
+  if (opening) form.elements.compare.focus();
+});
 
 // 금액 칸은 입력하는 동안 쉼표를 붙이고 커서 위치를 지킨다
 function formatMoney(input) {
