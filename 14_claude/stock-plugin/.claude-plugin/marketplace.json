@@ -1,0 +1,6 @@
+{
+  "name": "stock-plugin",
+  "owner": { "name": "yoorym-kim" },
+  "description": "오늘 증시 요약을 KRX에서 가져와 터미널과 카카오톡 나와의 채팅으로 보내는 장터",
+  "plugins": [{ "name": "stock-plugin", "source": "./" }]
+}
