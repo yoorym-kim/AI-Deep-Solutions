@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CCTV 영상에서 AI가 사물을 찾는 과정</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #f5f5f5; padding: 2rem 1rem; }
+    .diagram-container { max-width: 720px; margin: 0 auto; overflow-x: auto; }
+    svg { width: 100%; min-width: 720px; display: block; }
+    @media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+  </style>
+</head>
+<body>
+  <div class="diagram-container">
+    <svg viewBox="0 0 720 1000" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="v06_04_openapi_yolo_diagram-title v06_04_openapi_yolo_diagram-desc">
+      <title id="v06_04_openapi_yolo_diagram-title">CCTV 영상에서 AI가 사물을 찾는 과정</title>
+      <desc id="v06_04_openapi_yolo_diagram-desc">CCTV 영상을 한 장면씩 가져와 AI가 사물을 찾아 표시하고, 가져오기에 실패하거나 q 키를 누르면 끝나는 순서도예요.</desc>
+      <defs><marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker></defs>
+      <rect width="100%" height="100%" fill="#f5f5f5"/>
+      <path d="M360,144 L360,176" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <path d="M360,232 L360,280" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <path d="M360,336 L360,368" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <path d="M360,448 L360,488" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <path d="M360,544 L360,576" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <path d="M360,632 L360,664" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <path d="M360,744 L360,800" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <path d="M472,408 L592,408 Q600,408 600,416 L600,820 Q600,828 592,828 L520,828" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <path d="M248,704 L144,704 Q136,704 136,696 L136,316 Q136,308 144,308 L200,308" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <rect x="372" y="460" width="24" height="16" fill="#f5f5f5"/><text x="384.0" y="472" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12" font-weight="500" fill="#4f5d75" text-anchor="middle">예</text>
+      <rect x="372" y="764" width="24" height="16" fill="#f5f5f5"/><text x="384.0" y="776" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12" font-weight="500" fill="#4f5d75" text-anchor="middle">예</text>
+      <rect x="608" y="608" width="48" height="16" fill="#f5f5f5"/><text x="632.0" y="620" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12" font-weight="500" fill="#4f5d75" text-anchor="middle">아니요</text>
+      <rect x="80" y="496" width="48" height="16" fill="#f5f5f5"/><text x="104.0" y="508" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12" font-weight="500" fill="#4f5d75" text-anchor="middle">아니요</text>
+      <rect x="152" y="248" width="168" height="16" fill="#f5f5f5"/><text x="236.0" y="260" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12" font-weight="500" fill="#4f5d75" text-anchor="middle">영상이 나오는 동안 반복</text>
+      <text x="360" y="48" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="22" font-weight="600" fill="#2d3142" text-anchor="middle">CCTV 영상에서 AI가 사물을 찾는 과정</text>
+      <rect x="200" y="88" width="320" height="56" rx="28" fill="#f5f5f5"/><rect x="200" y="88" width="320" height="56" rx="28" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="360" y="121" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="14" font-weight="600" fill="#2d3142" text-anchor="middle">국가교통정보센터에서 CCTV 영상 주소 받기</text>
+      <rect x="200" y="176" width="320" height="56" rx="6" fill="#f5f5f5"/><rect x="200" y="176" width="320" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="360" y="209" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="14" font-weight="600" fill="#2d3142" text-anchor="middle">사물을 알아보는 AI 준비하기</text>
+      <rect x="200" y="280" width="320" height="56" rx="6" fill="#f5f5f5"/><rect x="200" y="280" width="320" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="360" y="313" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="14" font-weight="600" fill="#2d3142" text-anchor="middle">영상에서 한 장면 가져오기</text>
+      <polygon points="360,368 472,408 360,448 248,408" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="360" y="413" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="600" fill="#2d3142" text-anchor="middle">가져오기 성공?</text>
+      <rect x="200" y="488" width="320" height="56" rx="6" fill="#f5f5f5"/><rect x="200" y="488" width="320" height="56" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/><text x="360" y="521" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="14" font-weight="600" fill="#2d3142" text-anchor="middle">AI가 장면 속 사물 찾기</text>
+      <rect x="200" y="576" width="320" height="56" rx="6" fill="#f5f5f5"/><rect x="200" y="576" width="320" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="360" y="609" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="14" font-weight="600" fill="#2d3142" text-anchor="middle">찾은 사물에 네모를 쳐서 창에 보여주기</text>
+      <polygon points="360,664 472,704 360,744 248,704" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="360" y="709" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="600" fill="#2d3142" text-anchor="middle">q 키를 눌렀나요?</text>
+      <rect x="200" y="800" width="320" height="56" rx="28" fill="#f5f5f5"/><rect x="200" y="800" width="320" height="56" rx="28" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="360" y="833" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="14" font-weight="600" fill="#2d3142" text-anchor="middle">영상 연결을 끊고 창 닫기</text>
+      <rect x="24" y="888" width="328" height="88" rx="6" fill="#ffffff" stroke="rgba(45,49,66,0.12)"/>
+      <text x="40" y="912" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="600" fill="#2d3142" text-anchor="start">AI가 찾을 수 있는 것</text>
+      <text x="40" y="936" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12" font-weight="400" fill="#4f5d75" text-anchor="start">사람, 자동차, 버스, 트럭 등</text>
+      <text x="40" y="956" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12" font-weight="400" fill="#4f5d75" text-anchor="start">일반 사물 80종</text>
+      <rect x="368" y="888" width="328" height="88" rx="6" fill="#ffffff" stroke="rgba(45,49,66,0.12)"/>
+      <text x="384" y="912" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="600" fill="#2d3142" text-anchor="start">이 프로그램이 하지 않는 것</text>
+      <text x="384" y="936" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12" font-weight="400" fill="#4f5d75" text-anchor="start">영상 저장</text>
+      <text x="384" y="956" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12" font-weight="400" fill="#4f5d75" text-anchor="start">차량 대수 집계</text>
+    </svg>
+  </div>
+</body>
+</html>
